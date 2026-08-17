@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------
+# LISTA DE PERMISSÃO — por padrão NADA vai para o GitHub.
+# O repositório é público (exigência do Pages no plano gratuito),
+# então só entra aqui o que os alunos podem ver.
+#
+# Ficam de fora, de propósito:
+#   aula-...-2telas.html    post-its com a resolução das questões
+#   kahoot-...txt           gabarito comentado das 18 perguntas
+#   exercicios_pa_...txt    banco de questões
+#   licao_de_casa...pdf     material à parte
+#   gerar-animacoes.py      código-fonte das animações
+#   img/LEIA-ME.txt         instruções internas de arte
+#
+# Para publicar algo novo, acrescente uma linha com ! na frente.
+# ---------------------------------------------------------------
+
+*
+
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!aula-02-pa-viagem-a-braunschweig-apresentacao.html
+
+# as imagens e animações que a aula carrega
+!img/
+!img/*.jpg
+!img/*.jpeg
+!img/*.png
+!img/*.gif
+!img/*.webp
+!img/*.svg
+
+# sistema
+.DS_Store
+Thumbs.db

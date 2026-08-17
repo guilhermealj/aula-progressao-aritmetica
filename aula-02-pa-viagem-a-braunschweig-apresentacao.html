@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 02 — PA · Viagem a Braunschweig | MatMov</title>
+<meta name="description" content="Aula sobre Progressão Aritmética em forma de viagem a Braunschweig, a cidade de Gauss — versão de apresentação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AULA 02 — PROGRESSÃO ARITMÉTICA · só apresentação
+   Tema: viagem a Braunschweig (Brunsvique), a cidade de Gauss
+   Uma tela só, para projetar ou compartilhar.
+   As notas do professor estão na versão de duas telas.
+   ============================================================ */
+
+:root{
+  --cream:#FCF8F1; --cream-2:#F6EFE3; --card:#FFFFFF;
+  --ink:#23342E; --ink-2:#2F4858; --muted:#6E8189;
+  --orange:#F7911E; --orange-deep:#D9720F; --orange-soft:#F9C182; --orange-tint:#FDEAD4;
+  --sage:#9DBCA6; --sage-deep:#5A8069; --sage-tint:#E5EFE8;
+  --blue:#849CC9; --blue-deep:#2F66B8; --blue-tint:#E4EAF6;
+  --line:rgba(35,52,46,.13); --line-soft:rgba(35,52,46,.07);
+  --shadow:0 10px 30px rgba(35,52,46,.08), 0 2px 6px rgba(35,52,46,.05);
+  --shadow-lg:0 22px 50px rgba(35,52,46,.13), 0 4px 10px rgba(35,52,46,.06);
+  --disp:'Fredoka','Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --body:'Poppins','Segoe UI',system-ui,sans-serif;
+  --hand:'Caveat','Segoe Script',cursive;
+  --math:'Cambria Math','STIX Two Math',Cambria,Georgia,serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--cream-2); color:var(--ink-2);
+  font-family:var(--body); font-size:16px; line-height:1.45;
+  -webkit-font-smoothing:antialiased; overflow:hidden;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0; list-style:none}
+button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
+table{border-collapse:collapse; width:100%}
+
+/* ---------- palco ---------- */
+#viewport{position:fixed; inset:0; overflow:hidden; background:var(--cream-2)}
+#stage{
+  position:absolute; top:0; left:0; width:1440px; height:810px;
+  transform-origin:top left; will-change:transform;
+}
+.slide{
+  position:absolute; inset:0; width:1440px; height:810px;
+  background:var(--cream); overflow:hidden;
+  padding:44px 62px 46px; display:none; flex-direction:column;
+  opacity:0; transition:opacity .28s ease;
+}
+.slide.is-active{display:flex; opacity:1}
+.slide.is-active > *{animation:rise .42s cubic-bezier(.22,.9,.3,1) both}
+.slide.is-active > .decor{animation:none}
+@keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.is-active>*{transition:none!important; animation:none!important}
+}
+
+/* ---------- decoração ---------- */
+.decor{position:absolute; inset:0; pointer-events:none; z-index:0}
+.decor > *{position:absolute}
+.d-circle{width:340px; height:340px; border-radius:50%; background:var(--blue); opacity:.85; top:-150px; right:-110px}
+.d-circle.sm{width:190px; height:190px; top:-96px; right:-72px; opacity:.7}
+.d-blob{
+  width:430px; height:330px; left:-140px; bottom:-120px; background:var(--sage);
+  border-radius:52% 48% 40% 60% / 55% 42% 58% 45%; opacity:.9;
+}
+.d-blob.sm{width:230px; height:180px; left:-118px; bottom:-92px; opacity:.75}
+.d-plus{width:190px; height:150px; top:26px; right:120px; color:var(--orange-soft)}
+.d-radical{width:210px; height:96px; top:34px; left:52px; color:var(--orange)}
+.d-curve{left:-20px; bottom:-8px; width:520px; height:150px; color:var(--ink)}
+.slide > *:not(.decor){position:relative; z-index:1}
+
+/* ---------- cabeçalho ---------- */
+.slide-head{display:flex; align-items:flex-start; gap:20px; margin-bottom:18px; flex:none}
+.head-bar{width:12px; height:54px; border-radius:8px; background:var(--sage); flex:none; margin-top:5px}
+.slide-title{font-family:var(--disp); font-weight:600; font-size:42px; line-height:1.05; color:var(--ink); letter-spacing:-.4px}
+.slide-title .hl{color:var(--orange-deep)}
+.slide-sub{color:var(--muted); font-size:18px; margin-top:4px; max-width:1040px}
+
+.chip{
+  display:inline-block; padding:7px 15px; border-radius:999px; line-height:1.25;
+  font-size:14.5px; font-weight:600; background:var(--sage-tint); color:var(--sage-deep);
+  border:1.5px solid rgba(90,128,105,.22); white-space:nowrap;
+}
+.chip.orange{background:var(--orange-tint); color:#A9530A; border-color:rgba(217,114,15,.25)}
+.chip.blue{background:var(--blue-tint); color:#26518F; border-color:rgba(47,102,184,.22)}
+
+/* ---------- corpo ---------- */
+.slide-body{flex:1; min-height:0; display:flex; flex-direction:column; gap:16px; overflow:hidden}
+.cols{display:grid; gap:22px; align-items:stretch}
+.cols > *{min-width:0; min-height:0}
+.c-2{grid-template-columns:1fr 1fr}
+.c-3{grid-template-columns:repeat(3,1fr)}
+.c-75{grid-template-columns:1.35fr 1fr}
+.c-57{grid-template-columns:1fr 1.28fr}
+.grow{flex:1; min-height:0}
+
+.card{
+  background:var(--card); border:1.5px solid var(--line); border-radius:22px;
+  padding:18px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;
+}
+.card.tint-o{background:linear-gradient(180deg,#FFF9F1,#FFFDFA); border-color:rgba(217,114,15,.22)}
+.card.tint-s{background:linear-gradient(180deg,#F4F9F5,#FEFFFE); border-color:rgba(90,128,105,.22)}
+.card.tint-b{background:linear-gradient(180deg,#F4F7FD,#FEFEFF); border-color:rgba(47,102,184,.2)}
+.card-title{font-family:var(--disp); font-weight:600; font-size:21px; color:var(--ink); line-height:1.25}
+.card-title .dot{
+  display:inline-block; width:12px; height:12px; border-radius:50%;
+  background:var(--orange); vertical-align:middle; margin:0 9px 3px 0;
+}
+.card p, .card li{font-size:18px}
+.lead{font-size:19px; line-height:1.5}
+.small{font-size:16px}
+.tiny{font-size:14.5px}
+.muted{color:var(--muted)}
+b,strong{font-weight:600; color:var(--ink)}
+
+.bullets{display:flex; flex-direction:column; gap:10px}
+.bullets li{position:relative; padding-left:22px; font-size:18px}
+.bullets li::before{
+  content:''; position:absolute; left:0; top:9px;
+  width:9px; height:9px; border-radius:50%; background:var(--orange);
+}
+.bullets.blue li::before{background:var(--blue-deep)}
+
+/* ---------- matemática ---------- */
+var{font-family:var(--math); font-style:italic; font-weight:600; color:var(--ink); letter-spacing:.2px}
+var sub{font-style:normal; font-size:.7em}
+.bb{font-family:var(--math); font-style:normal; font-weight:600}
+.op{font-family:var(--math); font-style:normal; padding:0 .12em}
+.eq{
+  font-family:var(--math); font-size:28px; color:var(--ink); text-align:center; line-height:1.5;
+  padding:16px 20px; border-radius:18px; background:var(--cream); border:1.5px solid var(--line); display:block;
+}
+.eq.hero{
+  font-size:34px; background:linear-gradient(180deg,#FFF3E2,#FFFBF6);
+  border:2px solid var(--orange); box-shadow:0 8px 24px rgba(247,145,30,.18);
+}
+.eq.mini{font-size:22px; padding:11px 14px; border-radius:14px}
+.frac{display:inline-flex; flex-direction:column; text-align:center; vertical-align:middle; margin:0 .18em; line-height:1.15}
+.frac .num{padding:0 .4em .12em; border-bottom:2.5px solid currentColor}
+.frac .den{padding:.12em .4em 0}
+.tag-r{color:var(--orange-deep); font-weight:700}
+.tag-a{color:var(--blue-deep); font-weight:700}
+.tag-g{color:var(--sage-deep); font-weight:700}
+.seq{font-family:var(--math); font-size:21px; color:var(--ink); font-weight:600; letter-spacing:.3px}
+.seq .q{color:var(--orange-deep)}
+
+/* ---------- revelar ---------- */
+.reveal-btn{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:9px;
+  padding:9px 18px; border-radius:999px; background:var(--ink); color:#fff;
+  font-size:15px; font-weight:600; box-shadow:0 6px 16px rgba(35,52,46,.2);
+  transition:transform .15s ease, background .2s ease;
+}
+.reveal-btn:hover{transform:translateY(-1px); background:#152420}
+.reveal-btn .ar{transition:transform .25s ease; display:inline-block}
+[data-open="1"] > .reveal-btn .ar{transform:rotate(180deg)}
+.reveal-panel{max-height:0; opacity:0; overflow:hidden; transition:max-height .4s ease, opacity .3s ease, margin .3s ease}
+[data-open="1"] > .reveal-panel{max-height:520px; opacity:1; margin-top:12px}
+.solution{
+  background:var(--sage-tint); border-left:5px solid var(--sage-deep);
+  border-radius:0 16px 16px 0; padding:12px 16px; display:flex; flex-direction:column; gap:6px;
+}
+.solution .step{font-family:var(--math); font-size:17.5px; color:var(--ink-2); line-height:1.4}
+.answer{
+  display:inline-block; align-self:flex-start; margin-top:2px; line-height:1.3;
+  background:var(--orange); color:#fff; font-weight:700; font-size:18px;
+  padding:8px 16px; border-radius:12px; font-family:var(--body);
+}
+.answer var{color:#fff}
+.stepper{display:flex; flex-direction:column; gap:9px}
+/* passo ainda não revelado: invisível de verdade, mas ocupando o lugar
+   (assim o cartão não pula de tamanho a cada clique) */
+.stepper .step{opacity:0; filter:blur(.6px); transform:translateY(4px);
+  transition:opacity .35s ease, filter .35s ease, transform .35s ease}
+.stepper .step.on{opacity:1; filter:none; transform:none}
+.step-bar{display:flex; align-items:center; gap:12px; margin-top:4px}
+.step-count{font-size:14px; color:var(--muted); font-weight:600}
+.btn-ghost{
+  padding:8px 16px; border-radius:999px; border:1.6px solid var(--line);
+  background:var(--card); font-size:14.5px; font-weight:600; color:var(--ink);
+  transition:border-color .2s, transform .15s;
+}
+.btn-ghost:hover{border-color:var(--orange); transform:translateY(-1px)}
+
+/* ---------- rodapé do slide (minimalista) ---------- */
+.slide-foot{
+  display:flex; align-items:center; justify-content:flex-end; gap:20px;
+  margin-top:10px; color:var(--muted); font-size:13.5px; flex:none;
+}
+.foot-logo{width:88px; height:40px; color:var(--orange)}
+.foot-n{font-family:var(--disp); font-weight:600; font-size:15px; color:var(--muted)}
+
+/* ---------- fotos ---------- */
+.photo-frame{
+  border-radius:22px; overflow:hidden; border:1.5px solid var(--line);
+  box-shadow:var(--shadow); background:var(--cream-2); width:100%; flex:none;
+}
+.photo-frame img{width:100%; height:100%; object-fit:cover; display:block}
+.photo-cap{font-size:15px; color:var(--muted); text-align:center; margin-top:10px}
+figure.photo{display:flex; flex-direction:column; justify-content:center; min-height:0}
+
+/* ---------- capa ---------- */
+.cover{display:flex; align-items:center; height:100%}
+.cover-left{display:flex; gap:26px; align-items:flex-start}
+.cover-brush{width:26px; height:200px; background:var(--sage); border-radius:13px; flex:none; margin-top:10px}
+.cover-kicker{font-family:var(--disp); font-weight:600; font-size:34px; color:var(--ink); letter-spacing:1px; text-transform:uppercase}
+.cover-title{
+  font-family:var(--disp); font-weight:700; font-size:88px; line-height:.94;
+  color:var(--orange); letter-spacing:-1px; text-transform:uppercase; margin:8px 0 0;
+}
+.cover-prof{margin-top:34px; font-size:22px; color:var(--ink-2); font-weight:500}
+
+/* ---------- agenda ---------- */
+.timeline{display:flex; flex-direction:column; gap:14px; flex:1; justify-content:center}
+.tl-item{
+  display:grid; grid-template-columns:60px 1fr; gap:20px; align-items:center;
+  background:var(--card); border:1.5px solid var(--line); border-radius:20px;
+  padding:16px 24px; box-shadow:var(--shadow);
+}
+.tl-num{
+  width:50px; height:50px; border-radius:15px; display:grid; place-items:center;
+  font-family:var(--disp); font-weight:600; font-size:25px; color:#fff; background:var(--orange);
+}
+.tl-item:nth-child(2) .tl-num{background:var(--sage-deep)}
+.tl-item:nth-child(3) .tl-num{background:var(--blue-deep)}
+.tl-item:nth-child(4) .tl-num{background:var(--orange-deep)}
+.tl-item:nth-child(5) .tl-num{background:var(--ink)}
+.tl-t{font-family:var(--disp); font-weight:600; font-size:24px; color:var(--ink)}
+
+/* ---------- mapeamento ---------- */
+.mapping{display:flex; flex-direction:column; gap:11px}
+.map-row{display:grid; grid-template-columns:1fr 68px 1fr; align-items:center; gap:6px}
+.map-pill{
+  padding:10px 14px; border-radius:14px; text-align:center; font-family:var(--math);
+  font-size:20px; font-weight:600; border:1.5px solid var(--line); background:var(--card);
+}
+.map-pill.dom{background:var(--blue-tint); border-color:rgba(47,102,184,.25); color:#26518F}
+.map-pill.img{background:var(--orange-tint); border-color:rgba(217,114,15,.25); color:#A9530A}
+.map-arrow{width:56px; height:22px; color:var(--sage-deep); justify-self:center}
+.map-head{display:grid; grid-template-columns:1fr 68px 1fr; gap:6px; text-align:center;
+  font-size:14px; font-weight:700; color:var(--muted); letter-spacing:.4px}
+
+/* ---------- desafio ---------- */
+.challenge{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px}
+.challenge-title{font-family:var(--disp); font-weight:700; font-size:50px; color:var(--ink); text-align:center}
+.challenge-box{
+  background:var(--card); border:3px solid var(--orange); border-radius:30px;
+  padding:34px 56px; box-shadow:var(--shadow-lg); text-align:center; max-width:1080px;
+}
+.challenge-q{font-family:var(--hand); font-size:40px; color:var(--ink); line-height:1.15}
+.challenge-eq{font-family:var(--math); font-size:42px; color:var(--ink); margin-top:18px; letter-spacing:.5px}
+.challenge-eq .q{color:var(--orange); font-weight:700}
+
+/* ---------- Gauss ---------- */
+.pair-row{font-family:var(--math); font-size:22px; color:var(--ink); line-height:1.5}
+.pair-row .sum{
+  background:var(--orange-tint); color:#A9530A; font-weight:700; display:inline-block;
+  padding:1px 11px; border-radius:9px; border:1.5px solid rgba(217,114,15,.3);
+}
+.gauss-portrait{
+  width:74px; height:74px; border-radius:50%; background:var(--blue-tint);
+  border:3px solid var(--blue); display:grid; place-items:center; flex:none;
+  font-family:var(--disp); font-size:24px; color:var(--blue-deep);
+}
+.big-answer{font-family:var(--disp); font-weight:700; font-size:52px; color:var(--orange); line-height:1}
+
+/* ---------- classificação ---------- */
+.class-card{border-radius:20px; padding:14px 18px; display:flex; flex-direction:column; gap:6px; border:2px solid; background:var(--card)}
+.class-card.up{border-color:var(--sage-deep); background:var(--sage-tint)}
+.class-card.down{border-color:var(--orange-deep); background:var(--orange-tint)}
+.class-card.flat{border-color:var(--blue-deep); background:var(--blue-tint)}
+.class-h{font-family:var(--disp); font-size:21px; font-weight:600; color:var(--ink); line-height:1.3}
+
+/* ---------- dedução ---------- */
+.deriv-line{
+  font-family:var(--math); font-size:22px; color:var(--ink-2); line-height:1.45;
+  padding:8px 16px; border-radius:12px; background:var(--card); border:1.5px solid var(--line-soft);
+}
+.deriv-line .co{background:var(--orange-tint); color:#A9530A; font-weight:700; padding:1px 8px; border-radius:7px}
+.deriv-line .num-side{color:var(--sage-deep); font-weight:700}
+.legend-row{display:flex; align-items:center; gap:12px; font-size:17px}
+.legend-key{
+  font-family:var(--math); font-size:20px; font-weight:700; color:#fff; background:var(--ink);
+  width:54px; text-align:center; padding:3px 0; border-radius:9px; flex:none;
+}
+.legend-key.o{background:var(--orange-deep)} .legend-key.b{background:var(--blue-deep)} .legend-key.g{background:var(--sage-deep)}
+
+/* ---------- gráfico ---------- */
+.chart-wrap{display:flex; flex-direction:column; gap:8px; flex:1; min-height:0}
+.chart-legend{display:flex; gap:20px; align-items:center; flex-wrap:wrap; font-size:14.5px; font-weight:500}
+.lg{display:inline-block; color:var(--ink-2); line-height:1.3}
+.lg .swatch{display:inline-block; width:13px; height:13px; border-radius:50%;
+  background:var(--orange-deep); vertical-align:middle; margin:0 7px 2px 0}
+.lg .swatch.line{width:22px; height:3px; border-radius:2px; background:var(--blue-deep)}
+#paChart{width:100%; height:auto; display:block; overflow:visible}
+.ctrl-row{display:flex; gap:18px; align-items:center; flex-wrap:wrap; font-size:15px}
+.ctrl{display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink)}
+.ctrl input[type=range]{width:132px; accent-color:var(--orange-deep)}
+.ctrl output{font-family:var(--math); font-weight:700; min-width:34px; text-align:center;
+  background:var(--cream-2); border-radius:8px; padding:2px 7px}
+.switch{display:inline-flex; align-items:center; gap:9px; font-weight:600; cursor:pointer; color:var(--ink)}
+.switch input{width:0; height:0; opacity:0; position:absolute}
+.switch .track{width:44px; height:24px; border-radius:999px; background:#D8D2C6; position:relative; transition:background .22s; flex:none}
+.switch .track::after{
+  content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%;
+  background:#fff; transition:transform .22s; box-shadow:0 1px 3px rgba(0,0,0,.25);
+}
+.switch input:checked + .track{background:var(--blue-deep)}
+.switch input:checked + .track::after{transform:translateX(20px)}
+.cmp-table{font-family:var(--math); font-size:21px}
+.cmp-table td{padding:6px 10px; border-bottom:1.5px solid var(--line-soft)}
+.cmp-table tr:last-child td{border-bottom:0}
+.cmp-table .lbl{font-family:var(--body); font-size:16px; font-weight:600; color:var(--muted); white-space:nowrap}
+
+/* ---------- exercícios ---------- */
+.ex-card{
+  background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:18px 22px;
+  box-shadow:var(--shadow); display:flex; flex-direction:column; gap:11px; min-height:0;
+}
+.ex-head{display:flex; align-items:center; gap:12px}
+.ex-badge{
+  width:40px; height:40px; border-radius:13px; background:var(--orange); color:#fff;
+  font-family:var(--disp); font-weight:600; font-size:19px; display:grid; place-items:center; flex:none;
+}
+.ex-badge.b2{background:var(--sage-deep)} .ex-badge.b3{background:var(--blue-deep)}
+.ex-badge.b4{background:var(--orange-deep)} .ex-badge.b5{background:var(--ink)}
+.ex-t{font-family:var(--disp); font-weight:600; font-size:19px; color:var(--ink)}
+.ex-q{font-size:17.5px; color:var(--ink-2)}
+.data-row{display:flex; gap:8px; flex-wrap:wrap}
+.data-pill{
+  font-family:var(--math); font-size:17px; font-weight:600; background:var(--cream-2);
+  border:1.5px solid var(--line); border-radius:10px; padding:4px 11px; color:var(--ink);
+}
+
+/* selo da banca (ENEM, UERJ, FUVEST…) */
+.src{
+  margin-left:auto; flex:none; white-space:nowrap;
+  font-family:var(--body); font-size:11.5px; font-weight:700; letter-spacing:.7px; text-transform:uppercase;
+  color:var(--muted); background:var(--cream-2); border:1.5px solid var(--line);
+  border-radius:999px; padding:4px 11px;
+}
+
+/* alternativas de múltipla escolha */
+.alts{display:flex; flex-wrap:wrap; gap:8px}
+.alts.col{flex-direction:column; flex-wrap:nowrap; gap:6px; align-items:flex-start}
+.alt{
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--math); font-size:17px; font-weight:600; color:var(--ink);
+  background:var(--card); border:1.5px solid var(--line); border-radius:11px;
+  padding:4px 13px 4px 4px;
+}
+.alt .k{
+  display:grid; place-items:center; width:23px; height:23px; border-radius:7px; flex:none;
+  background:var(--cream-2); color:var(--muted);
+  font-family:var(--body); font-size:12.5px; font-weight:700;
+}
+
+/* ---------- tabelas ---------- */
+.mini-table td,.mini-table th{padding:7px 12px; text-align:center; font-size:16.5px}
+.mini-table th{font-size:14px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); border-bottom:2px solid var(--line)}
+.mini-table th var{text-transform:none; font-size:1.15em}
+.mini-table td{border-bottom:1.5px solid var(--line-soft); font-family:var(--math); font-weight:600; color:var(--ink)}
+.mini-table tr:last-child td{border-bottom:0}
+.mini-table .r{color:var(--orange-deep); font-weight:700}
+
+.sum-table{border-radius:20px; overflow:hidden; box-shadow:var(--shadow); background:var(--card)}
+.sum-table th{background:var(--ink); color:#fff; font-family:var(--disp); font-weight:500; font-size:18px; padding:14px 20px; text-align:left}
+.sum-table td{padding:16px 20px; border-bottom:1.5px solid var(--line-soft); vertical-align:middle; font-size:17px}
+.sum-table tr:last-child td{border-bottom:0}
+.sum-table tbody tr:nth-child(even){background:#FDFBF7}
+.sum-table .c1{font-family:var(--disp); font-weight:600; font-size:19px; color:var(--ink); white-space:nowrap}
+.sum-table .c2{font-family:var(--math); font-size:21px; color:var(--orange-deep); font-weight:600}
+.sum-table .c3{font-family:var(--math); font-size:19px; color:var(--ink-2)}
+
+/* ---------- encerramento ---------- */
+.end-hero{font-family:var(--disp); font-weight:600; font-size:38px; color:var(--ink); text-align:center; line-height:1.15}
+.end-hero .hl{color:var(--orange)}
+.contact{display:flex; align-items:center; gap:10px; font-size:16.5px; color:var(--ink-2);
+  padding:8px 0; border-bottom:1.5px dashed var(--line)}
+.contact:last-child{border-bottom:0}
+.contact .k{font-weight:600; color:var(--ink); min-width:120px}
+
+/* ============================================================
+   PLACEHOLDERS DE ARTE — trocar pelas imagens definitivas
+   ============================================================ */
+.ph{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:7px; text-align:center; padding:16px 20px; border-radius:22px; min-height:0;
+  border:2.5px dashed rgba(47,102,184,.42); color:var(--ink-2);
+  background:repeating-linear-gradient(135deg,
+    rgba(132,156,201,.11) 0 12px, rgba(132,156,201,.03) 12px 24px);
+}
+.ph-tag{
+  font-family:var(--body); font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+  color:#26518F; background:var(--blue-tint); border:1.5px solid rgba(47,102,184,.3);
+  border-radius:999px; padding:3px 12px; line-height:1.3;
+}
+.ph-t{font-family:var(--disp); font-weight:600; font-size:19px; color:var(--ink); line-height:1.25}
+.ph-d{font-size:14.5px; color:var(--muted); line-height:1.4; max-width:520px}
+.ph.sm{border-radius:16px; padding:11px 14px; gap:5px}
+.ph.sm .ph-t{font-size:16px}
+.ph.sm .ph-d{font-size:13.5px; line-height:1.35}
+.ph.warm{border-color:rgba(217,114,15,.45);
+  background:repeating-linear-gradient(135deg,
+    rgba(247,145,30,.12) 0 12px, rgba(247,145,30,.03) 12px 24px)}
+.ph.warm .ph-tag{color:#A9530A; background:var(--orange-tint); border-color:rgba(217,114,15,.32)}
+/* quando o arquivo existe em img/, a foto entra no lugar do placeholder */
+.ph img, .gauss-portrait img{display:none}
+.ph.has-img{
+  padding:0; overflow:hidden; background:var(--cream-2); min-height:110px;
+  border:1.5px solid var(--line); box-shadow:var(--shadow);
+}
+.ph.has-img > :not(img){display:none}
+.ph.has-img img{display:block; width:100%; height:100%; object-fit:cover}
+/* faixas pequenas: altura fixa (senão a imagem estica a caixa)
+   e imagem inteira, sem cortar — servem a GIF e a arte com fundo transparente */
+.ph.sm.has-img{height:150px; min-height:0; border-radius:16px}
+.ph.sm.has-img img{object-fit:contain}
+/* .ph-slot na especificidade, senão a borda tracejada dele ganharia */
+.gauss-portrait.ph-slot.has-img{
+  padding:0; overflow:hidden; font-size:0;
+  border:3px solid var(--blue); background:var(--blue-tint);
+}
+.gauss-portrait.ph-slot.has-img img{display:block; width:100%; height:100%; object-fit:cover}
+.gauss-portrait.ph-slot{
+  border-style:dashed; border-color:rgba(47,102,184,.55); font-family:var(--body);
+  font-size:10.5px; font-weight:700; letter-spacing:.5px; line-height:1.25; text-align:center;
+  text-transform:uppercase; color:#26518F; padding:6px;
+  background:repeating-linear-gradient(135deg,
+    rgba(132,156,201,.16) 0 9px, rgba(132,156,201,.04) 9px 18px);
+}
+
+/* ============================================================
+   TEMA DA VIAGEM — capa, cartão de embarque, roteiro, datas
+   ============================================================ */
+.cover-dest{margin-top:20px; font-size:21px; color:var(--ink-2); line-height:1.35}
+.cover-dest b{color:var(--sage-deep); font-weight:600}
+.cover-right{margin-left:auto; width:440px; flex:none; display:flex; flex-direction:column; gap:16px}
+
+.ticket{
+  background:var(--card); border:2px solid var(--line); border-radius:22px; overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.ticket-top{
+  background:var(--ink); color:#fff; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.ticket-top .brand{font-family:var(--disp); font-weight:600; font-size:16.5px; letter-spacing:.3px}
+.ticket-top .cls{font-family:var(--math); font-size:14px; color:rgba(255,255,255,.72)}
+.ticket-body{padding:16px 20px 18px; display:flex; flex-direction:column; gap:13px}
+.ticket-row{display:flex; align-items:flex-end; justify-content:space-between; gap:14px}
+.ticket-k{
+  display:block; font-size:10.5px; letter-spacing:1.1px; text-transform:uppercase;
+  color:var(--muted); font-weight:700; margin-bottom:2px;
+}
+.ticket-v{font-family:var(--disp); font-weight:600; font-size:30px; color:var(--orange-deep); line-height:1}
+.ticket-v.sm{font-size:18px; color:var(--ink)}
+.ticket-arrow{width:56px; height:22px; color:var(--sage-deep); flex:none; margin-bottom:5px}
+.ticket-dash{border-top:2px dashed var(--line); margin:1px -20px; position:relative}
+.ticket-dash::before,.ticket-dash::after{
+  content:''; position:absolute; top:-11px; width:20px; height:20px;
+  border-radius:50%; background:var(--cream);
+}
+.ticket-dash::before{left:-10px} .ticket-dash::after{right:-10px}
+
+.tl-s{font-size:15.5px; color:var(--muted); line-height:1.3; margin-top:2px}
+
+.fact{
+  display:grid; grid-template-columns:74px 1fr; gap:16px; align-items:baseline;
+  padding:7px 0; border-bottom:1.5px dashed var(--line-soft);
+}
+.fact:last-child{border-bottom:0}
+.fact .y{
+  font-family:var(--disp); font-weight:700; font-size:25px; color:var(--orange-deep);
+  text-align:right; line-height:1;
+}
+.fact .tx{font-size:16px; line-height:1.35}
+
+
+
+/* ---------- barra discreta da apresentação ---------- */
+#barra{
+  position:fixed; right:16px; bottom:16px; z-index:70; display:flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,.92); border:1.5px solid var(--line); border-radius:999px;
+  padding:6px 8px; box-shadow:var(--shadow); transition:opacity .4s ease;
+}
+#barra.hidden{opacity:0; pointer-events:none}
+#barra button{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; color:var(--ink)}
+#barra button:hover{background:var(--orange); color:#fff}
+#barra svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+
+/* ---------- índice ---------- */
+.overlay{
+  position:fixed; inset:0; z-index:80; background:rgba(35,52,46,.5); backdrop-filter:blur(5px);
+  display:none; align-items:center; justify-content:center; padding:38px;
+}
+.overlay.open{display:flex}
+.sheet{background:var(--cream); border-radius:26px; padding:26px 30px; max-width:1080px; width:100%;
+  max-height:88vh; overflow:auto; box-shadow:var(--shadow-lg)}
+.sheet h3{font-family:var(--disp); font-weight:600; font-size:24px; color:var(--ink)}
+.idx-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:11px; margin-top:16px}
+.idx-item{
+  text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:15px;
+  padding:12px 14px; transition:border-color .18s, transform .18s; display:flex; flex-direction:column; gap:4px;
+}
+.idx-item:hover{border-color:var(--orange); transform:translateY(-2px)}
+.idx-item.cur{border-color:var(--orange); background:var(--orange-tint)}
+.idx-n{font-family:var(--disp); font-weight:600; font-size:14px; color:var(--orange-deep)}
+.idx-t{font-size:14px; font-weight:500; color:var(--ink); line-height:1.25}
+.keys{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+kbd{
+  font-family:var(--body); font-size:13px; font-weight:600; background:var(--card);
+  border:1.5px solid var(--line); border-bottom-width:3px; border-radius:8px; padding:3px 9px; color:var(--ink);
+}
+
+/* ---------- impressão: sai a versão de apresentação ---------- */
+@media print{
+  @page{size:338.7mm 190.5mm; margin:0}
+  body{overflow:visible; background:#fff}
+  #viewport{position:static; overflow:visible; top:0!important}
+  #stage{position:static; transform:none!important; width:auto; height:auto; zoom:.8889}
+  .slide{position:relative; display:flex!important; opacity:1!important; break-after:page; page-break-after:always}
+  .slide.is-active > *{animation:none!important}
+  #barra,.overlay,.reveal-btn,.step-bar{display:none!important}
+  .reveal-panel{max-height:none!important; opacity:1!important; margin-top:12px!important}
+  .stepper .step{opacity:1!important; filter:none!important; transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== SPRITES ===================== -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 210 100">
+    <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
+      <path d="M30 16C13 31 13 69 30 84"/><path d="M76 16c17 15 17 53 0 68"/>
+      <circle cx="53" cy="44" r="15"/><path d="M45 63h16M47 71h12"/><circle cx="35" cy="19" r="4.5"/>
+    </g>
+    <text x="96" y="46" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="38" font-weight="600" fill="currentColor">MAT</text>
+    <text x="96" y="90" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="38" font-weight="600" fill="currentColor">MOV</text>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 190 150">
+    <g stroke="currentColor" stroke-width="7" stroke-linecap="round">
+      <path d="M18 40h22M29 29v22"/><path d="M58 26h22M69 15v22"/><path d="M98 40h22M109 29v22"/>
+      <path d="M138 26h22M149 15v22"/><path d="M18 90h22M29 79v22"/><path d="M58 76h22M69 65v22"/>
+      <path d="M98 90h22M109 79v22"/><path d="M138 76h22M149 65v22"/><path d="M58 126h22M69 115v22"/>
+      <path d="M98 140h22M109 129v22"/>
+    </g>
+  </symbol>
+  <symbol id="i-radical" viewBox="0 0 210 96">
+    <path d="M6 46 L20 54 L36 12 L200 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="72" font-family="Caveat, cursive" font-size="52" font-weight="700" fill="currentColor">x + y</text>
+  </symbol>
+  <symbol id="i-curve" viewBox="0 0 520 150">
+    <path d="M0 118C60 118 96 30 156 30s70 96 130 96 96-88 156-88 78 60 78 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 68 22">
+    <path d="M2 11h58M52 4l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+
+<div id="viewport">
+<div id="stage">
+
+<!-- ==================================================================
+     SLIDE 1 — CAPA / EMBARQUE
+     ================================================================== -->
+<section class="slide" data-mod="1" data-title="Capa — embarque" data-dur="3 min">
+  <div class="decor">
+    <div class="d-circle"></div>
+    <svg class="d-plus"><use href="#i-plus"/></svg>
+    <svg class="d-radical"><use href="#i-radical"/></svg>
+    <div class="d-blob"></div>
+    <svg class="d-curve"><use href="#i-curve"/></svg>
+  </div>
+
+  <div class="cover">
+    <div class="cover-left">
+      <div class="cover-brush"></div>
+      <div>
+        <p class="cover-kicker">Aula 02 · Viagem de estudos</p>
+        <h1 class="cover-title">Progressão<br>Aritmética</h1>
+        <p class="cover-dest">Destino: <b>Braunschweig</b> — a cidade onde Gauss nasceu</p>
+        <p class="cover-prof">Professor — Guilherme Almeida</p>
+      </div>
+    </div>
+
+    <div class="cover-right">
+      <div class="ticket">
+        <div class="ticket-top">
+          <span class="brand">MatMov · Cartão de embarque</span>
+          <span class="cls">Classe ℕ*</span>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-row">
+            <div><span class="ticket-k">Origem</span><p class="ticket-v sm">Sala de aula</p></div>
+            <svg class="ticket-arrow"><use href="#i-arrow-r"/></svg>
+            <div style="text-align:right"><span class="ticket-k">Destino</span>
+              <p class="ticket-v">BWE</p></div>
+          </div>
+          <div class="ticket-dash"></div>
+          <div class="ticket-row">
+            <div><span class="ticket-k">Voo</span><p class="ticket-v sm">PA&nbsp;02</p></div>
+            <div><span class="ticket-k">Duração</span><p class="ticket-v sm">120 min</p></div>
+            <div style="text-align:right"><span class="ticket-k">Assento</span>
+              <p class="ticket-v sm"><var>a<sub>1</sub></var></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-img="01-capa-silhueta" data-alt="Silhueta de Braunschweig: o Leão de bronze, a torre da Catedral e o Happy Rizzi House." class="ph" style="height:132px">
+        <span class="ph-tag">Ilustração</span>
+        <p class="ph-d">Silhueta de Braunschweig em linha simples: o Leão de bronze, a torre da Catedral
+        de São Blásio e o Happy Rizzi House, nas cores da identidade visual.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot">
+    <span class="foot-n">01</span>
+    <svg class="foot-logo"><use href="#i-logo"/></svg>
+  </footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 2 — ROTEIRO DA VIAGEM
+     ================================================================== -->
+<section class="slide" data-mod="1" data-title="O roteiro da viagem" data-dur="2 min">
+  <div class="decor"><div class="d-circle sm"></div><div class="d-blob sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar"></div>
+    <div>
+      <h2 class="slide-title">O roteiro da <span class="hl">viagem</span></h2>
+      <p class="slide-sub">Cinco paradas na cidade — e, em cada uma, um pedaço da Progressão Aritmética.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-75 grow">
+      <ol class="timeline">
+        <li class="tl-item"><div class="tl-num">1</div>
+          <div><p class="tl-t">O anel do rio Oker</p>
+          <p class="tl-s">Progressões, conjuntos e funções</p></div></li>
+        <li class="tl-item"><div class="tl-num">2</div>
+          <div><p class="tl-t">A Katharinenschule</p>
+          <p class="tl-s">O desafio da soma e a história de Gauss</p></div></li>
+        <li class="tl-item"><div class="tl-num">3</div>
+          <div><p class="tl-t">O Collegium Carolinum</p>
+          <p class="tl-s">Definição, termo geral e a função afim</p></div></li>
+        <li class="tl-item"><div class="tl-num">4</div>
+          <div><p class="tl-t">As ruas da cidade</p>
+          <p class="tl-s">Propriedades e questões de vestibular</p></div></li>
+        <li class="tl-item"><div class="tl-num">5</div>
+          <div><p class="tl-t">O Gaußberg</p>
+          <p class="tl-s">Resumo e despedida</p></div></li>
+      </ol>
+
+      <div data-img="02-mapa-roteiro" data-alt="Mapa do centro histórico de Braunschweig com as cinco paradas da aula numeradas." class="ph">
+        <span class="ph-tag">Mapa ilustrado</span>
+        <p class="ph-t">O centro histórico de Braunschweig</p>
+        <p class="ph-d">Mapa desenhado à mão, com o <b>anel do rio Oker</b> contornando a cidade velha e
+        as <b>5 paradas numeradas</b> — Oker, Katharinenschule, Collegium Carolinum, Burgplatz e Gaußberg.
+        Se der, cada número na cor do bloco correspondente.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">02</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 3 — BRAUNSCHWEIG EM NÚMEROS
+     ================================================================== -->
+<section class="slide" data-mod="1" data-title="Braunschweig em números" data-dur="4 min">
+  <div class="decor"><div class="d-circle sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--orange)"></div>
+    <div>
+      <h2 class="slide-title">Braunschweig <span class="hl">em números</span></h2>
+      <p class="slide-sub">Mil anos de história — e o motivo de a aula de hoje começar por aqui.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-57 grow">
+      <div class="card" style="gap:2px; justify-content:center">
+        <div class="fact"><span class="y">1166</span>
+          <p class="tx">Henrique, o Leão, manda erguer o <b>Leão de bronze</b> na Burgplatz — o primeiro
+          grande monumento em bronze fundido ao norte dos Alpes.</p></div>
+        <div class="fact"><span class="y">1293</span>
+          <p class="tx">Primeiro registro do <b>Schoduvel</b>, o carnaval que ainda hoje é o maior do
+          norte da Alemanha.</p></div>
+        <div class="fact"><span class="y">1745</span>
+          <p class="tx">Fundação do <b>Collegium Carolinum</b> — hoje <b>TU Braunschweig</b>.</p></div>
+        <div class="fact"><span class="y">1777</span>
+          <p class="tx">Nasce <b>Carl Friedrich Gauss</b>, filho de um pedreiro, na Wilhelmstraße.</p></div>
+        <div class="fact"><span class="y">1831</span>
+          <p class="tx">Nasce <b>Richard Dedekind</b>, também da cidade — e futuro último orientando
+          de Gauss.</p></div>
+        <div class="fact"><span class="y">1944</span>
+          <p class="tx">Em 15 de outubro, um bombardeio destrói <b>90% da cidade velha</b>. A reconstrução
+          mistura o medieval e o moderno.</p></div>
+        <div class="fact"><span class="y">hoje</span>
+          <p class="tx">O <b>PTB</b> guarda os relógios atômicos que marcam a <b>hora oficial da Alemanha</b>.</p></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px; min-height:0">
+        <div data-img="03-cidade-mosaico" data-alt="Mosaico com o Leão de bronze, casas em enxaimel do Magniviertel e o Happy Rizzi House." class="ph grow">
+          <span class="ph-tag">Fotos</span>
+          <p class="ph-t">Três imagens da cidade</p>
+          <p class="ph-d">Em faixa vertical ou mosaico: o <b>Leão de bronze</b> na Burgplatz, uma ruela de
+          <b>casas em enxaimel</b> do Magniviertel e o <b>Happy Rizzi House</b> — do medieval ao pop-art
+          no mesmo quarteirão.</p>
+        </div>
+
+        <div class="card tint-o" style="flex:none; gap:8px">
+          <p class="card-title" style="font-size:19px"><span class="dot"></span>Repare nos intervalos</p>
+          <div class="eq mini" style="font-size:19px">127 &nbsp; 452 &nbsp; 32 &nbsp; 54 &nbsp; 113
+            <span style="font-family:var(--body);font-size:.72em;color:var(--muted);margin-left:10px">anos</span></div>
+          <p class="small">A história da cidade avança <b>aos trancos</b>. Já o relógio atômico do PTB,
+          a poucos quarteirões dali, avança <b>sempre com o mesmo passo</b>.</p>
+          <p class="small"><b>A aula de hoje é sobre o segundo tipo.</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">03</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 4 — O QUE É UMA PROGRESSÃO
+     ================================================================== -->
+<section class="slide" data-mod="1" data-title="Parada 1 — o que é uma progressão" data-dur="8 min">
+  <div class="decor"><div class="d-circle sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar"></div>
+    <div>
+      <h2 class="slide-title">O que é uma <span class="hl">progressão</span></h2>
+      <p class="slide-sub">Parada 1 — o anel do rio Oker, que dá a volta na cidade velha.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-2 grow">
+      <div style="display:flex; flex-direction:column; gap:18px; min-height:0">
+        <div class="card tint-o">
+          <p class="card-title"><span class="dot"></span>Progressão</p>
+          <p class="lead">Uma lista de números em que <b>a ordem importa</b> — cada número ocupa uma
+          <b>posição</b> definida.</p>
+          <div class="eq mini">(1, 3, 5) &nbsp;<span class="op">≠</span>&nbsp; (5, 3, 1)</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px; padding:0 2px">
+          <p class="card-title" style="font-size:20px"><span class="dot" style="background:var(--blue-deep)"></span>Exemplos da viagem</p>
+          <div>
+            <p class="small muted">As badaladas do sino da Catedral de São Blásio, ao meio-dia</p>
+            <p class="seq">(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)</p>
+          </div>
+          <div>
+            <p class="small muted">Os degraus da subida do Gaußberg, marcados de 5 em 5</p>
+            <p class="seq">(5, 10, 15, 20, 25, 30, <span class="q">…</span>)</p>
+          </div>
+          <div>
+            <p class="small muted">A temperatura caindo de 2 em 2 °C na estrada rumo às montanhas do Harz</p>
+            <p class="seq">(10, 8, 6, 4, 2, 0, −2, −4, <span class="q">…</span>)</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="photo">
+        <div data-img="04-escadaria" data-alt="Escadaria de degraus iguais subindo o Gaußberg." class="ph" style="aspect-ratio:31/20">
+          <span class="ph-tag">Foto</span>
+          <p class="ph-t">Uma escadaria de degraus iguais</p>
+          <p class="ph-d">De preferência a que sobe o <b>Gaußberg</b>, o parque erguido sobre as antigas
+          muralhas. Qualquer escadaria serve, desde que os degraus apareçam bem: é o desenho da razão
+          constante antes de dar nome a ela.</p>
+        </div>
+        <figcaption class="photo-cap">Cada degrau é um termo. Todos sobem a mesma altura.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">04</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 5 — PROGRESSÃO COMO FUNÇÃO
+     ================================================================== -->
+<section class="slide" data-mod="1" data-title="Progressão como função" data-dur="8 min">
+  <div class="decor"><div class="d-circle sm"></div><div class="d-blob sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--blue)"></div>
+    <div>
+      <h2 class="slide-title">Toda progressão é uma <span class="hl">função</span></h2>
+      <p class="slide-sub">A entrada é a posição do termo; a saída é o valor do termo.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-2 grow">
+      <div style="display:flex; flex-direction:column; gap:16px; min-height:0">
+        <div class="card tint-b">
+          <p class="card-title"><span class="dot" style="background:var(--blue-deep)"></span>Definição</p>
+          <p>Uma progressão é uma <b>função</b> cujo domínio é o conjunto dos naturais não nulos
+          <span class="bb">ℕ*</span> = {1, 2, 3, 4, …}.</p>
+          <div class="eq mini"><var>f</var> <span class="op">:</span> <span class="bb">ℕ*</span>
+            <span class="op">⟶</span> <span class="bb">ℝ</span></div>
+        </div>
+        <div class="card">
+          <p class="card-title"><span class="dot"></span>Notação</p>
+          <div class="eq mini"><var>f</var>(<var>n</var>) <span class="op">=</span> <var>a<sub>n</sub></var>
+            <span style="font-family:var(--body);font-size:.62em;color:var(--muted);margin-left:14px">
+            “o termo da posição <var>n</var>”</span></div>
+        </div>
+        <div class="cols c-2" style="gap:14px">
+          <div class="class-card" style="border-color:var(--sage-deep); background:var(--sage-tint)">
+            <p class="class-h">Finita</p>
+            <p class="small muted">As 5 paradas do roteiro — (1, 2, 3, 4, 5).</p>
+          </div>
+          <div class="class-card" style="border-color:var(--orange-deep); background:var(--orange-tint)">
+            <p class="class-h">Infinita</p>
+            <p class="small muted">Os segundos do relógio do PTB — (1, 2, 3, 4, …).</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px; min-height:0">
+        <div class="card grow" style="justify-content:center">
+          <p class="card-title" style="font-size:20px"><span class="dot" style="background:var(--sage-deep)"></span>
+            No desfile do Schoduvel</p>
+          <p class="small muted" style="margin-top:-4px">No 1º carro alegórico vão <b>5 músicos</b>;
+          cada carro seguinte leva <b>3 a mais</b> que o anterior.</p>
+          <div class="map-head" style="margin:4px 0 2px">
+            <span>Carro <var>n</var></span><span></span><span>Músicos <var>a<sub>n</sub></var></span>
+          </div>
+          <div class="mapping">
+            <div class="map-row"><span class="map-pill dom"><var>n</var> = 1</span>
+              <svg class="map-arrow"><use href="#i-arrow-r"/></svg>
+              <span class="map-pill img"><var>a<sub>1</sub></var> = 5</span></div>
+            <div class="map-row"><span class="map-pill dom"><var>n</var> = 2</span>
+              <svg class="map-arrow"><use href="#i-arrow-r"/></svg>
+              <span class="map-pill img"><var>a<sub>2</sub></var> = 8</span></div>
+            <div class="map-row"><span class="map-pill dom"><var>n</var> = 3</span>
+              <svg class="map-arrow"><use href="#i-arrow-r"/></svg>
+              <span class="map-pill img"><var>a<sub>3</sub></var> = 11</span></div>
+            <div class="map-row"><span class="map-pill dom"><var>n</var> = 4</span>
+              <svg class="map-arrow"><use href="#i-arrow-r"/></svg>
+              <span class="map-pill img"><var>a<sub>4</sub></var> = 14</span></div>
+          </div>
+        </div>
+
+        <div data-img="05-schoduvel" data-alt="Carros alegóricos do Schoduvel entrando em cena um a um." class="ph sm warm" style="flex:none">
+          <span class="ph-tag">Animação</span>
+          <p class="ph-d">Os carros do Schoduvel entrando em cena um a um, da direita para a esquerda.
+          Ao entrar o carro <b>n</b>, acende ao lado o valor <b><var>a<sub>n</sub></var></b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">05</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 6 — DESAFIO
+     ================================================================== -->
+<section class="slide" data-mod="2" data-title="Parada 2 — o desafio da Katharinenschule" data-dur="7 min">
+  <div class="decor">
+    <div class="d-circle"></div>
+    <svg class="d-plus"><use href="#i-plus"/></svg>
+    <div class="d-blob"></div>
+  </div>
+
+  <div class="challenge">
+    <span class="chip orange">Parada 2 · Katharinenschule, Braunschweig, por volta de 1786</span>
+    <h2 class="challenge-title">O desafio do professor Büttner</h2>
+    <div class="challenge-box">
+      <p class="challenge-q">“Somem todos os números inteiros de 1 a 100.”</p>
+      <p class="challenge-eq">1 + 2 + 3 + 4 + … + 97 + 98 + 99 + 100 = <span class="q">?</span></p>
+    </div>
+    <div class="cols c-57" style="gap:24px; width:100%; max-width:1120px; align-items:center">
+      <p class="lead">A turma tinha <b>lousas de ardósia</b> e nenhuma calculadora. Vocês também não têm.
+      Pensem por 2 minutos: existe um caminho mais rápido do que somar um por um? Respondam no chat.</p>
+      <div data-img="06-sala-1786" data-alt="Sala de aula alemã do século XVIII, com bancos de madeira e lousas de ardósia." class="ph warm" style="height:128px">
+        <span class="ph-tag">Ilustração</span>
+        <p class="ph-d">Sala de aula alemã do século XVIII: bancos de madeira, lousas de ardósia no colo
+        e o professor de costas, junto ao quadro.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">06</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 7 — GAUSS
+     ================================================================== -->
+<section class="slide" data-mod="2" data-title="A história de Gauss e a fórmula da soma" data-dur="18 min">
+  <div class="decor"><div class="d-circle sm"></div><div class="d-blob sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--orange)"></div>
+    <div>
+      <h2 class="slide-title">A história de <span class="hl">Gauss</span> e a fórmula da soma</h2>
+      <p class="slide-sub">O menino da Wilhelmstraße que respondeu em poucos minutos.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-57 grow">
+      <div style="display:flex; flex-direction:column; gap:14px; min-height:0">
+        <div class="card tint-b" style="gap:10px">
+          <div style="display:flex; gap:14px; align-items:center">
+            <div data-img="07-gauss-retrato" data-alt="Retrato de Carl Friedrich Gauss." class="gauss-portrait ph-slot">Retrato<br>de Gauss</div>
+            <div>
+              <p class="card-title" style="font-size:19px">Carl Friedrich Gauss</p>
+              <p class="tiny muted">1777, Braunschweig — 1855, Göttingen</p>
+            </div>
+            <p style="margin-left:auto; text-align:right"><span class="big-answer">5050</span></p>
+          </div>
+          <p class="tiny">Filho de pedreiro. Em <b>1791</b>, o <b>Duque Carl Wilhelm Ferdinand</b> viu os
+          cálculos do menino e passou a pagar seus estudos — foi assim que ele entrou no Collegium Carolinum,
+          aos 15 anos.</p>
+        </div>
+
+        <div class="card tint-o" data-reveal style="gap:7px">
+          <p class="card-title" style="font-size:19px"><span class="dot"></span>Generalizando</p>
+          <button class="reveal-btn" data-hide="Ocultar a fórmula ">Mostrar a fórmula <span class="ar">▾</span></button>
+          <div class="reveal-panel">
+            <p class="tiny">Com <var>a<sub>1</sub></var>, <var>a<sub>n</sub></var> e <var>n</var> termos:
+            cada par de extremos soma <b>(<var>a<sub>1</sub></var> + <var>a<sub>n</sub></var>)</b> e há
+            <b><var>n</var>/2</b> pares.</p>
+            <div class="eq hero" style="font-size:28px; padding:10px 14px; margin-top:8px">
+              <var>S<sub>n</sub></var> <span class="op">=</span>
+              <span class="frac"><span class="num">(<var>a<sub>1</sub></var> + <var>a<sub>n</sub></var>) <span class="op">·</span> <var>n</var></span><span class="den">2</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-steps style="gap:9px">
+        <p class="card-title" style="font-size:20px"><span class="dot"></span>Agrupando os pares</p>
+        <div class="stepper" style="gap:7px">
+          <div class="step pair-row">1 <span class="op">+</span> 100 <span class="op">=</span> <span class="sum">101</span></div>
+          <div class="step pair-row">2 <span class="op">+</span> 99 <span class="op">=</span> <span class="sum">101</span></div>
+          <div class="step pair-row">3 <span class="op">+</span> 98 <span class="op">=</span> <span class="sum">101</span></div>
+          <div class="step pair-row" style="color:var(--muted)">⋮ &nbsp;&nbsp; sempre 101</div>
+          <div class="step pair-row">50 <span class="op">+</span> 51 <span class="op">=</span> <span class="sum">101</span></div>
+          <div class="step">
+            <span class="chip blue">100 termos <span class="op">÷</span> 2 = <b>50 pares</b></span>
+            <span class="chip" style="margin-left:8px">cada par vale <b>101</b></span>
+          </div>
+          <div class="step eq hero" style="font-size:26px; padding:9px 16px">
+            50 <span class="op">×</span> 101 <span class="op">=</span> <b style="color:var(--orange-deep)">5050</b>
+          </div>
+        </div>
+        <div class="step-bar">
+          <button class="btn-ghost" data-act="next">Revelar passo a passo ▸</button>
+          <button class="btn-ghost" data-act="all">Mostrar tudo</button>
+          <button class="btn-ghost" data-act="reset">↻</button>
+          <span class="step-count"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">07</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 8 — DEFINIÇÃO DE PA
+     ================================================================== -->
+<section class="slide" data-mod="3" data-title="Parada 3 — definição de PA" data-dur="7 min">
+  <div class="decor"><div class="d-circle sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar"></div>
+    <div>
+      <h2 class="slide-title">Definição de <span class="hl">Progressão Aritmética</span></h2>
+      <p class="slide-sub">Parada 3 — o Collegium Carolinum, onde Gauss estudou a partir de 1792.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-75">
+      <div class="card tint-o">
+        <p class="card-title"><span class="dot"></span>Definição</p>
+        <p class="lead">Uma <b>PA</b> é uma progressão em que cada termo, <b>a partir do segundo</b>, é obtido
+        somando ao anterior um valor constante: a <b class="tag-r">razão (<var>r</var>)</b>.</p>
+        <p class="small muted">Na PA do Schoduvel (5, 8, 11, 14, …): 8 − 5 = 3, 11 − 8 = 3, 14 − 11 = 3.</p>
+      </div>
+      <div class="card" style="justify-content:center; gap:9px">
+        <div class="eq" style="font-size:26px">
+          <var>a<sub>n</sub></var> <span class="op">=</span> <var>a<sub>n−1</sub></var>
+          <span class="op">+</span> <span class="tag-r"><var>r</var></span>
+        </div>
+        <div class="eq mini" style="background:var(--orange-tint); border-color:rgba(217,114,15,.3)">
+          <span class="tag-r"><var>r</var></span> <span class="op">=</span>
+          <var>a<sub>n</sub></var> <span class="op">−</span> <var>a<sub>n−1</sub></var>
+        </div>
+      </div>
+    </div>
+
+    <div class="cols c-3 grow">
+      <div class="class-card up">
+        <p class="class-h">Crescente &nbsp;<span class="tag-g"><var>r</var> &gt; 0</span></p>
+        <p class="seq">(3, 6, 9, 12, …)</p>
+        <p class="small">Os degraus entre um lampião e outro, subindo o Gaußberg. Razão 3.</p>
+      </div>
+      <div class="class-card down">
+        <p class="class-h">Decrescente &nbsp;<span class="tag-r"><var>r</var> &lt; 0</span></p>
+        <p class="seq">(50, 46, 42, 38, …)</p>
+        <p class="small">Os metros que faltam para chegar ao Leão de bronze. Razão −4.</p>
+      </div>
+      <div class="class-card flat">
+        <p class="class-h">Constante &nbsp;<span class="tag-a"><var>r</var> = 0</span></p>
+        <p class="seq">(7, 7, 7, 7, …)</p>
+        <p class="small">Os 7 degraus de cada lance da escadaria do Residenzschloss. Razão 0.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">08</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 9 — TERMO GERAL
+     ================================================================== -->
+<section class="slide" data-mod="3" data-title="Termo geral da PA" data-dur="8 min">
+  <div class="decor"><div class="d-circle sm"></div><div class="d-blob sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--orange)"></div>
+    <div>
+      <h2 class="slide-title">Termo geral da <span class="hl">PA</span></h2>
+      <p class="slide-sub">Quantos músicos vão no 50º carro do desfile — sem contar os 49 anteriores.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-2 grow">
+      <div class="card" data-steps>
+        <p class="card-title" style="font-size:20px"><span class="dot"></span>
+          Na PA do Schoduvel (5, 8, 11, 14, …), com <var>r</var> = 3</p>
+        <div class="stepper">
+          <div class="step deriv-line"><var>a<sub>1</sub></var> <span class="op">=</span> <span class="num-side">5</span></div>
+          <div class="step deriv-line"><var>a<sub>2</sub></var> <span class="op">=</span> 5 <span class="op">+</span>
+            <span class="co">1 · 3</span> <span class="op">=</span> <span class="num-side">8</span></div>
+          <div class="step deriv-line"><var>a<sub>3</sub></var> <span class="op">=</span> 5 <span class="op">+</span>
+            <span class="co">2 · 3</span> <span class="op">=</span> <span class="num-side">11</span></div>
+          <div class="step deriv-line"><var>a<sub>4</sub></var> <span class="op">=</span> 5 <span class="op">+</span>
+            <span class="co">3 · 3</span> <span class="op">=</span> <span class="num-side">14</span></div>
+          <div class="step deriv-line" style="color:var(--muted)">⋮</div>
+          <div class="step deriv-line" style="background:var(--orange-tint); border-color:var(--orange)">
+            <var>a<sub>n</sub></var> <span class="op">=</span> 5 <span class="op">+</span>
+            <span class="co">(<var>n</var> − 1) · 3</span></div>
+        </div>
+        <div class="step-bar">
+          <button class="btn-ghost" data-act="next">Próximo passo ▸</button>
+          <button class="btn-ghost" data-act="all">Mostrar tudo</button>
+          <button class="btn-ghost" data-act="reset">↻</button>
+          <span class="step-count"></span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px; min-height:0">
+        <div class="eq hero" style="flex:none">
+          <var>a<sub>n</sub></var> <span class="op">=</span> <var>a<sub>1</sub></var> <span class="op">+</span>
+          (<var>n</var> <span class="op">−</span> 1)<span class="tag-r"><var>r</var></span>
+        </div>
+        <div class="card" style="gap:12px">
+          <p class="card-title" style="font-size:20px"><span class="dot" style="background:var(--sage-deep)"></span>Quem é quem</p>
+          <div class="legend-row"><span class="legend-key">a<sub>n</sub></span><span>o termo da posição <var>n</var></span></div>
+          <div class="legend-row"><span class="legend-key b">a<sub>1</sub></span><span>o primeiro termo</span></div>
+          <div class="legend-row"><span class="legend-key g">n</span><span>a posição do termo</span></div>
+          <div class="legend-row"><span class="legend-key o">r</span><span>a razão</span></div>
+        </div>
+        <div data-img="09-saltos" data-alt="Contador de saltos mostrando que do 1º ao n-ésimo termo há n menos 1 passos." class="ph sm" style="flex:none">
+          <span class="ph-tag">Animação</span>
+          <p class="ph-d">Um contador de <b>saltos</b>: a seta pula do 1º carro até o n-ésimo e mostra
+          que foram <b>(n − 1) saltos</b>, não n. É o erro mais comum da aula.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">09</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 10 — PA E FUNÇÃO AFIM
+     ================================================================== -->
+<section class="slide" data-mod="3" data-title="A PA e a função afim" data-dur="10 min">
+  <div class="decor"><div class="d-circle sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--blue)"></div>
+    <div>
+      <h2 class="slide-title">A PA e a <span class="hl">função afim</span></h2>
+      <p class="slide-sub">Onde a viagem encontra o plano cartesiano.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-2 grow">
+      <div style="display:flex; flex-direction:column; gap:14px; min-height:0">
+        <div class="card" style="gap:7px">
+          <p class="card-title" style="font-size:19px"><span class="dot"></span>
+            Com <var>a<sub>1</sub></var> = 5 e <var>r</var> = 3</p>
+          <div class="deriv-line"><var>a<sub>n</sub></var> <span class="op">=</span> 5 <span class="op">+</span>
+            (<var>n</var> <span class="op">−</span> 1) · 3</div>
+          <div class="deriv-line"><var>a<sub>n</sub></var> <span class="op">=</span> 5 <span class="op">+</span>
+            3<var>n</var> <span class="op">−</span> 3</div>
+          <div class="deriv-line" style="background:var(--orange-tint); border-color:var(--orange)">
+            <var>a<sub>n</sub></var> <span class="op">=</span> <span class="co">3</span><var>n</var>
+            <span class="op">+</span> <span class="co">2</span></div>
+        </div>
+
+        <div class="card tint-b" style="gap:8px">
+          <table class="cmp-table">
+            <tr>
+              <td class="lbl">Função afim</td><td><var>f</var>(<var>x</var>) =</td>
+              <td><span class="tag-a"><var>a</var></span> <span class="op">·</span> <var>x</var>
+                <span class="op">+</span> <span class="tag-a"><var>b</var></span></td>
+            </tr>
+            <tr>
+              <td class="lbl">Termo geral da PA</td><td><var>a<sub>n</sub></var> =</td>
+              <td><span class="tag-r"><var>r</var></span> <span class="op">·</span> <var>n</var>
+                <span class="op">+</span> <span class="tag-r">(<var>a<sub>1</sub></var> − <var>r</var>)</span></td>
+            </tr>
+          </table>
+        </div>
+
+        <div data-img="10-reta-furada" data-alt="Reta contínua da função afim reduzida aos pontos inteiros da progressão." class="ph sm" style="flex:none">
+          <span class="ph-tag">Animação</span>
+          <p class="ph-d">A reta contínua sendo “furada”: sobram só os pontos inteiros. Entre um carro e
+          outro do desfile, <b>não existe nada</b>.</p>
+        </div>
+      </div>
+
+      <div class="card" style="position:relative; gap:9px">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+          <p class="card-title" style="font-size:19px"><span class="dot" style="background:var(--orange-deep)"></span>
+            Mude <var>a<sub>1</sub></var> e <var>r</var></p>
+          <span class="chip orange" id="chartFormula" style="font-family:var(--math); font-size:16px"></span>
+        </div>
+        <div class="chart-legend">
+          <span class="lg"><span class="swatch"></span>PA: pontos separados</span>
+          <span class="lg"><span class="swatch line"></span>Função afim: reta contínua</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="paChart" viewBox="0 0 560 360" role="img"
+               aria-label="Plano cartesiano comparando os pontos separados de uma progressão aritmética com a reta contínua da função afim."></svg>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl"><var>a<sub>1</sub></var>
+            <input type="range" id="ctrlA1" min="-2" max="10" step="1" value="5">
+            <output id="outA1">5</output></label>
+          <label class="ctrl"><var>r</var>
+            <input type="range" id="ctrlR" min="-3" max="3" step="1" value="3">
+            <output id="outR">3</output></label>
+          <label class="switch">
+            <input type="checkbox" id="ctrlLine" checked><span class="track"></span><span>Mostrar a reta</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">10</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 11 — PROPRIEDADES
+     ================================================================== -->
+<section class="slide" data-mod="4" data-title="Duas propriedades da PA" data-dur="5 min">
+  <div class="decor"><div class="d-circle sm"></div><div class="d-blob sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar"></div>
+    <div>
+      <h2 class="slide-title">Duas propriedades da <span class="hl">PA</span></h2>
+      <p class="slide-sub">O truque da Katharinenschule, visto de perto.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-2 grow">
+      <div class="card tint-s" style="justify-content:center; gap:14px">
+        <p class="card-title"><span class="dot" style="background:var(--sage-deep)"></span>1. Cada termo é a média dos vizinhos</p>
+        <p class="lead">Em (3, <b>7</b>, 11):</p>
+        <div class="eq mini">7 <span class="op">=</span>
+          <span class="frac"><span class="num">3 + 11</span><span class="den">2</span></span>
+          <span class="op">=</span> 7</div>
+        <div class="eq" style="font-size:25px">
+          <var>a<sub>k</sub></var> <span class="op">=</span>
+          <span class="frac"><span class="num"><var>a<sub>k−1</sub></var> + <var>a<sub>k+1</sub></var></span><span class="den">2</span></span>
+        </div>
+      </div>
+
+      <div class="card tint-o" style="justify-content:center; gap:14px">
+        <p class="card-title"><span class="dot"></span>2. Termos equidistantes dos extremos</p>
+        <p class="lead">Nos 6 lampiões da ponte sobre o Oker — (3, 7, 11, 15, 19, 23):</p>
+        <svg viewBox="0 0 600 190" style="width:100%" role="img"
+             aria-label="Na progressão 3, 7, 11, 15, 19, 23, os pares 3 e 23, 7 e 19, 11 e 15 somam sempre 26.">
+          <g fill="none" stroke-width="2.5">
+            <path d="M45 128 C45 34 555 34 555 128" stroke="#D9720F"/>
+            <path d="M147 128 C147 70 453 70 453 128" stroke="#5A8069"/>
+            <path d="M249 128 C249 110 351 110 351 128" stroke="#2F66B8"/>
+          </g>
+          <g font-family="Caveat, cursive" font-size="26" font-weight="700" text-anchor="middle">
+            <text x="300" y="24" fill="#D9720F">3 + 23 = 26</text>
+            <text x="300" y="50" fill="#5A8069">7 + 19 = 26</text>
+            <text x="300" y="78" fill="#2F66B8">11 + 15 = 26</text>
+          </g>
+          <g font-family="Cambria Math, Georgia, serif" font-size="22" font-weight="700" text-anchor="middle" fill="#23342E">
+            <g fill="#FFFFFF" stroke="#23342E" stroke-width="1.5">
+              <rect x="12" y="130" width="66" height="40" rx="11"/><rect x="114" y="130" width="66" height="40" rx="11"/>
+              <rect x="216" y="130" width="66" height="40" rx="11"/><rect x="318" y="130" width="66" height="40" rx="11"/>
+              <rect x="420" y="130" width="66" height="40" rx="11"/><rect x="522" y="130" width="66" height="40" rx="11"/>
+            </g>
+            <text x="45" y="157">3</text><text x="147" y="157">7</text><text x="249" y="157">11</text>
+            <text x="351" y="157">15</text><text x="453" y="157">19</text><text x="555" y="157">23</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">11</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+<!-- ==================================================================
+     SLIDE 12 — VESTIBULAR I (ENEM + UERJ)
+     ================================================================== -->
+<section class="slide" data-mod="4" data-title="Parada 4 — vestibular: ENEM e UERJ" data-dur="10 min">
+  <div class="decor"><div class="d-circle sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--orange)"></div>
+    <div>
+      <h2 class="slide-title">A bagagem de volta — <span class="hl">vestibular</span></h2>
+      <p class="slide-sub">Parada 4: as mesmas três fórmulas, agora em questões que já caíram na prova.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-2 grow">
+      <div class="ex-card" data-reveal>
+        <div class="ex-head">
+          <span class="ex-badge">1</span>
+          <span class="ex-t">A escada do marceneiro</span>
+          <span class="src">ENEM · adaptado</span>
+        </div>
+        <p class="ex-q">Uma escada de madeira tem <b>10 degraus</b>. O degrau mais baixo mede <b>80 cm</b>
+        e o mais alto, <b>44 cm</b>. Os comprimentos diminuem uniformemente, formando uma PA.
+        Qual é o comprimento do <b>6º degrau</b>?</p>
+        <ul class="alts">
+          <li class="alt"><span class="k">a</span>56 cm</li>
+          <li class="alt"><span class="k">b</span>60 cm</li>
+          <li class="alt"><span class="k">c</span>62 cm</li>
+          <li class="alt"><span class="k">d</span>64 cm</li>
+          <li class="alt"><span class="k">e</span>68 cm</li>
+        </ul>
+        <button class="reveal-btn">Ver resolução <span class="ar">▾</span></button>
+        <div class="reveal-panel"><div class="solution">
+          <p class="step">Dados: <var>a<sub>1</sub></var> = 80, <var>a</var><sub>10</sub> = 44, <var>n</var> = 10</p>
+          <p class="step">80 + 9<var>r</var> = 44 &nbsp;⟹&nbsp; 9<var>r</var> = −36</p>
+          <p class="step"><var>r</var> = −4 (cada degrau encurta 4 cm)</p>
+          <p class="step"><var>a</var><sub>6</sub> = 80 + (6 − 1) · (−4) = 80 − 20</p>
+          <span class="answer">b) 60 cm</span>
+        </div></div>
+      </div>
+
+      <div class="ex-card" data-reveal>
+        <div class="ex-head">
+          <span class="ex-badge b2">2</span>
+          <span class="ex-t">O corredor</span>
+          <span class="src">UERJ</span>
+        </div>
+        <p class="ex-q">Um corredor treina diariamente aumentando a distância segundo uma PA. No <b>1º dia</b>
+        correu <b>2 km</b> e no <b>10º dia</b>, <b>11 km</b>. Qual foi a <b>distância total</b> percorrida
+        ao final dos 10 dias?</p>
+        <ul class="alts">
+          <li class="alt"><span class="k">a</span>55 km</li>
+          <li class="alt"><span class="k">b</span>60 km</li>
+          <li class="alt"><span class="k">c</span>65 km</li>
+          <li class="alt"><span class="k">d</span>70 km</li>
+          <li class="alt"><span class="k">e</span>75 km</li>
+        </ul>
+        <button class="reveal-btn">Ver resolução <span class="ar">▾</span></button>
+        <div class="reveal-panel"><div class="solution">
+          <p class="step">O enunciado já dá os dois extremos: <var>a<sub>1</sub></var> = 2 e
+            <var>a</var><sub>10</sub> = 11.</p>
+          <p class="step">Ele pede o <b>total</b> — é <var>S<sub>n</sub></var>, não <var>a<sub>n</sub></var>.</p>
+          <p class="step"><var>S</var><sub>10</sub> =
+            <span class="frac"><span class="num">(2 + 11) · 10</span><span class="den">2</span></span>
+            = 13 · 5</p>
+          <span class="answer">c) 65 km</span>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">12</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 13 — VESTIBULAR II (VUNESP + FUVEST)
+     ================================================================== -->
+<section class="slide" data-mod="4" data-title="Vestibular: VUNESP e FUVEST" data-dur="10 min">
+  <div class="decor"><div class="d-circle sm"></div><div class="d-blob sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--sage)"></div>
+    <div>
+      <h2 class="slide-title">Vestibular — <span class="hl">um degrau acima</span></h2>
+      <p class="slide-sub">Aqui a PA está escondida no enunciado. Achar quem é <var>a<sub>1</sub></var>,
+      <var>r</var> e <var>n</var> já é meia resolução.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-2 grow">
+      <div class="ex-card" data-reveal>
+        <div class="ex-head">
+          <span class="ex-badge b3">3</span>
+          <span class="ex-t">Os três números</span>
+          <span class="src">VUNESP</span>
+        </div>
+        <p class="ex-q">Três números estão em PA <b>crescente</b>. A <b>soma</b> deles é <b>18</b> e o
+        <b>produto</b> é <b>120</b>. A razão dessa progressão é:</p>
+        <ul class="alts">
+          <li class="alt"><span class="k">a</span>2</li>
+          <li class="alt"><span class="k">b</span>3</li>
+          <li class="alt"><span class="k">c</span>4</li>
+          <li class="alt"><span class="k">d</span>5</li>
+          <li class="alt"><span class="k">e</span>6</li>
+        </ul>
+        <button class="reveal-btn">Ver resolução <span class="ar">▾</span></button>
+        <div class="reveal-panel"><div class="solution">
+          <p class="step"><b>Truque:</b> chamar os termos de (<var>x</var>−<var>r</var>), <var>x</var>,
+            (<var>x</var>+<var>r</var>) — o <var>r</var> some na soma.</p>
+          <p class="step">Soma: 3<var>x</var> = 18 &nbsp;⟹&nbsp; <var>x</var> = 6
+            <span class="tiny muted">(o do meio é a média — slide 11)</span></p>
+          <p class="step">Produto: 6 · (36 − <var>r</var>²) = 120 &nbsp;⟹&nbsp; 36 − <var>r</var>² = 20</p>
+          <p class="step"><var>r</var>² = 16 &nbsp;⟹&nbsp; <var>r</var> = 4 (crescente). PA: (2, 6, 10)</p>
+          <span class="answer">c) 4</span>
+        </div></div>
+      </div>
+
+      <div class="ex-card" data-reveal>
+        <div class="ex-head">
+          <span class="ex-badge b4">4</span>
+          <span class="ex-t">Contando múltiplos</span>
+          <span class="src">FUVEST</span>
+        </div>
+        <p class="ex-q">Quantos números naturais <b>pares</b> de <b>três algarismos</b> são
+        <b>múltiplos de 3</b>?</p>
+        <ul class="alts">
+          <li class="alt"><span class="k">a</span>133</li>
+          <li class="alt"><span class="k">b</span>148</li>
+          <li class="alt"><span class="k">c</span>150</li>
+          <li class="alt"><span class="k">d</span>166</li>
+          <li class="alt"><span class="k">e</span>300</li>
+        </ul>
+        <button class="reveal-btn">Ver resolução <span class="ar">▾</span></button>
+        <div class="reveal-panel"><div class="solution">
+          <p class="step">Par <b>e</b> múltiplo de 3 = múltiplo de <b>6</b>.</p>
+          <p class="step">Três algarismos: de 100 a 999 &nbsp;⟹&nbsp; PA (102, 108, …, 996), <var>r</var> = 6</p>
+          <p class="step">996 = 102 + (<var>n</var> − 1) · 6 &nbsp;⟹&nbsp; 894 = (<var>n</var> − 1) · 6</p>
+          <p class="step"><var>n</var> − 1 = 149 &nbsp;⟹&nbsp; <var>n</var> = 150</p>
+          <span class="answer">c) 150 números</span>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">13</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 14 — VESTIBULAR III (ITA)
+     ================================================================== -->
+<section class="slide" data-mod="4" data-title="Vestibular: ITA — a soma dada por fórmula" data-dur="10 min">
+  <div class="decor"><div class="d-circle sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar" style="background:var(--blue)"></div>
+    <div>
+      <h2 class="slide-title">O desafio final — <span class="hl">ITA</span></h2>
+      <p class="slide-sub">A questão mais difícil da aula. Vale tentar antes de ver a resolução.</p>
+    </div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols c-57 grow">
+      <div class="ex-card" data-reveal>
+        <div class="ex-head">
+          <span class="ex-badge b5">5</span>
+          <span class="ex-t">A soma dada por uma fórmula</span>
+          <span class="src">ITA</span>
+        </div>
+        <p class="ex-q">Numa PA de razão <var>r</var> ≠ 0, a soma dos <var>n</var> primeiros termos é
+        <b><var>S<sub>n</sub></var> = 3<var>n</var>² + 2<var>n</var></b> para todo <var>n</var> ≥ 1.
+        Então <var>a<sub>1</sub></var> e <var>r</var> valem, respectivamente:</p>
+        <ul class="alts">
+          <li class="alt"><span class="k">a</span><var>a<sub>1</sub></var> = 5 e <var>r</var> = 6</li>
+          <li class="alt"><span class="k">b</span><var>a<sub>1</sub></var> = 3 e <var>r</var> = 2</li>
+          <li class="alt"><span class="k">c</span><var>a<sub>1</sub></var> = 5 e <var>r</var> = 3</li>
+          <li class="alt"><span class="k">d</span><var>a<sub>1</sub></var> = 2 e <var>r</var> = 6</li>
+          <li class="alt"><span class="k">e</span><var>a<sub>1</sub></var> = 5 e <var>r</var> = 12</li>
+        </ul>
+        <button class="reveal-btn">Ver resolução <span class="ar">▾</span></button>
+        <div class="reveal-panel"><div class="solution">
+          <p class="step"><b>Chave:</b> <var>S</var><sub>1</sub> é a soma de <b>um</b> termo só —
+            ou seja, <var>S</var><sub>1</sub> = <var>a<sub>1</sub></var>.</p>
+          <p class="step"><var>S</var><sub>1</sub> = 3 · 1² + 2 · 1 = 5 &nbsp;⟹&nbsp;
+            <var>a<sub>1</sub></var> = 5</p>
+          <p class="step"><var>S</var><sub>2</sub> = 3 · 4 + 2 · 2 = 16 &nbsp;⟹&nbsp;
+            <var>a<sub>2</sub></var> = 16 − 5 = 11</p>
+          <p class="step"><var>r</var> = <var>a<sub>2</sub></var> − <var>a<sub>1</sub></var> = 11 − 5 = 6</p>
+          <span class="answer">a) <var>a<sub>1</sub></var> = 5 e <var>r</var> = 6</span>
+        </div></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px; min-height:0">
+        <div class="card tint-b" style="gap:9px">
+          <p class="card-title" style="font-size:19px"><span class="dot" style="background:var(--blue-deep)"></span>
+            A ideia que resolve</p>
+          <div class="eq mini" style="font-size:20px"><var>a<sub>n</sub></var> <span class="op">=</span>
+            <var>S<sub>n</sub></var> <span class="op">−</span> <var>S<sub>n−1</sub></var></div>
+          <p class="small">Somar até <var>n</var> e tirar a soma até <var>n</var>−1 deixa <b>só o
+          termo <var>n</var></b>. Serve sempre que a questão der a soma pronta.</p>
+        </div>
+
+        <div class="card" style="gap:8px">
+          <p class="card-title" style="font-size:19px"><span class="dot"></span>Conferindo a resposta</p>
+          <p class="small muted" style="margin-top:-2px">Com <var>a<sub>1</sub></var> = 5 e
+          <var>r</var> = 6, a PA é (5, 11, 17, 23, …):</p>
+          <table class="mini-table">
+            <thead><tr><th><var>n</var></th><th>Termos somados</th><th>Soma</th><th>3<var>n</var>²+2<var>n</var></th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>5</td><td>5</td><td class="r">5</td></tr>
+              <tr><td>2</td><td>5 + 11</td><td>16</td><td class="r">16</td></tr>
+              <tr><td>3</td><td>5 + 11 + 17</td><td>33</td><td class="r">33</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">14</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+<!-- ==================================================================
+     SLIDE 15 — RESUMO
+     ================================================================== -->
+<section class="slide" data-mod="5" data-title="Resumo — no Gaußberg" data-dur="5 min">
+  <div class="decor"><div class="d-circle sm"></div><div class="d-blob sm"></div></div>
+
+  <header class="slide-head">
+    <div class="head-bar"></div>
+    <div>
+      <h2 class="slide-title">Resumo</h2>
+      <p class="slide-sub">Parada 5 — o Gaußberg. Exemplos na PA do Schoduvel (5, 8, 11, 14, …), com <var>r</var> = 3.</p>
+    </div>
+  </header>
+
+  <div class="slide-body" style="justify-content:center">
+    <div class="sum-table">
+      <table>
+        <thead>
+          <tr><th style="width:23%">Conceito</th><th style="width:33%">Fórmula</th>
+            <th>Exemplo em (5, 8, 11, 14, …)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="c1">Progressão</td>
+            <td class="c2">(<var>a<sub>1</sub></var>, <var>a<sub>2</sub></var>, …, <var>a<sub>n</sub></var>)</td>
+            <td class="c3"><var>a<sub>1</sub></var> = 5, <var>a<sub>3</sub></var> = 11</td></tr>
+          <tr><td class="c1">Razão</td>
+            <td class="c2"><var>r</var> = <var>a<sub>n</sub></var> − <var>a<sub>n−1</sub></var></td>
+            <td class="c3"><var>r</var> = 8 − 5 = 3</td></tr>
+          <tr><td class="c1">Termo geral</td>
+            <td class="c2"><var>a<sub>n</sub></var> = <var>a<sub>1</sub></var> + (<var>n</var> − 1)<var>r</var></td>
+            <td class="c3"><var>a</var><sub>10</sub> = 5 + 9 · 3 = 32</td></tr>
+          <tr><td class="c1">Soma dos termos</td>
+            <td class="c2"><var>S<sub>n</sub></var> =
+              <span class="frac"><span class="num">(<var>a<sub>1</sub></var> + <var>a<sub>n</sub></var>)<var>n</var></span><span class="den">2</span></span></td>
+            <td class="c3"><var>S</var><sub>4</sub> = (5 + 14) · 4 ÷ 2 = 38</td></tr>
+          <tr><td class="c1">Relação com a função afim</td>
+            <td class="c2"><var>a<sub>n</sub></var> = <var>r</var> · <var>n</var> + (<var>a<sub>1</sub></var> − <var>r</var>)</td>
+            <td class="c3"><var>a<sub>n</sub></var> = 3<var>n</var> + 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">15</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+<!-- ==================================================================
+     SLIDE 16 — ENCERRAMENTO
+     ================================================================== -->
+<section class="slide" data-mod="5" data-title="Encerramento — desembarque" data-dur="5 min">
+  <div class="decor">
+    <div class="d-circle"></div><div class="d-blob"></div>
+    <svg class="d-curve"><use href="#i-curve"/></svg>
+  </div>
+
+  <header class="slide-head">
+    <div class="head-bar"></div>
+    <div><h2 class="slide-title">Desembarque — fim da <span class="hl">viagem</span></h2></div>
+  </header>
+
+  <div class="slide-body">
+    <div style="display:flex; align-items:center; justify-content:center; gap:28px">
+      <p class="end-hero">Dúvidas no <span class="hl">chat</span> ou no <span class="hl">microfone</span>?</p>
+      <div data-img="16-carimbo" data-alt="Carimbo de passaporte de Braunschweig." class="ph sm" style="width:320px; flex:none">
+        <span class="ph-tag">Ilustração</span>
+        <p class="ph-d">Carimbo de passaporte redondo: <b>BRAUNSCHWEIG · PA · 5050</b>.</p>
+      </div>
+    </div>
+
+    <div class="cols c-3 grow">
+      <div class="card tint-o">
+        <p class="card-title"><span class="dot"></span>Para casa</p>
+        <ul class="bullets">
+          <li>Lista de exercícios no AVA.</li>
+          <li>Refazer as questões da <b>FUVEST</b> e do <b>ITA</b> sem olhar a resolução.</li>
+          <li><b>Souvenir:</b> escolher um ponto da cidade de vocês e inventar uma PA com ele — trazer no chat
+          da próxima aula.</li>
+        </ul>
+      </div>
+      <div class="card tint-b">
+        <p class="card-title"><span class="dot" style="background:var(--blue-deep)"></span>Próximo destino</p>
+        <p class="lead"><b>Progressão Geométrica (PG)</b>.</p>
+        <div class="eq mini">PA: soma <span class="op">+</span> <var>r</var>
+          &nbsp;&nbsp;<span class="muted">|</span>&nbsp;&nbsp;
+          PG: multiplica <span class="op">×</span> <var>q</var></div>
+        <p class="tiny muted">Saímos da Alemanha e vamos para um tabuleiro de xadrez — com grãos de arroz.</p>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="dot" style="background:var(--sage-deep)"></span>Contatos</p>
+        <div class="contact"><span class="k">Professor</span><span>Guilherme Almeida</span></div>
+        <div class="contact"><span class="k">E-mail</span><span class="muted">[inserir e-mail]</span></div>
+        <div class="contact"><span class="k">AVA / turma</span><span class="muted">[inserir link da turma]</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="slide-foot"><span class="foot-n">16</span><svg class="foot-logo"><use href="#i-logo"/></svg></footer>
+</section>
+
+</div><!-- /#stage -->
+</div><!-- /#viewport -->
+
+<!-- barra discreta (só na apresentação) -->
+<div id="barra">
+  <button id="bPrev" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="bNext" title="Próximo" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="bFull" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div class="overlay" id="indexOverlay">
+  <div class="sheet">
+    <h3>Índice da aula</h3>
+    <div class="idx-grid" id="idxGrid"></div>
+    <h3 style="margin-top:22px; font-size:19px">Atalhos</h3>
+    <div class="keys">
+      <span><kbd>→</kbd> <kbd>Espaço</kbd> próximo</span>
+      <span><kbd>←</kbd> anterior</span>
+      <span><kbd>M</kbd> índice</span>
+      <span><kbd>Home</kbd> <kbd>End</kbd> início e fim</span>
+      <span><kbd>F</kbd> tela cheia</span>
+      <span><kbd>Esc</kbd> fechar</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var viewport = document.getElementById('viewport');
+  var stage    = document.getElementById('stage');
+  var slides   = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total    = slides.length;
+  var current  = 0;
+
+  /* ---------- escala do palco ---------- */
+  function fit(){
+    var vw = viewport.clientWidth, vh = viewport.clientHeight;
+    var escala = Math.min(vw/1440, vh/810);
+    stage.style.transform = 'translate(' + ((vw-1440*escala)/2) + 'px,' +
+                            ((vh-810*escala)/2) + 'px) scale(' + escala + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  /* ==========================================================
+     NAVEGAÇÃO
+     ========================================================== */
+  function mostrar(i){
+    i = Math.max(0, Math.min(total-1, i));
+    slides.forEach(function(s, k){ s.classList.toggle('is-active', k === i); });
+    current = i;
+    if (history.replaceState) history.replaceState(null, '', '#' + (i+1));
+    atualizarIndice();
+    if (slides[i].querySelector('#paChart')) desenharGrafico();
+  }
+  function proximo(){ mostrar(current+1); }
+  function anterior(){ mostrar(current-1); }
+
+  document.getElementById('bPrev').addEventListener('click', anterior);
+  document.getElementById('bNext').addEventListener('click', proximo);
+  document.getElementById('bFull').addEventListener('click', telaCheia);
+
+  function telaCheia(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
+    else document.exitFullscreen();
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.matches('input, textarea')) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown'){ e.preventDefault(); proximo(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp'){ e.preventDefault(); anterior(); }
+    else if (k === 'Home'){ e.preventDefault(); mostrar(0); }
+    else if (k === 'End'){ e.preventDefault(); mostrar(total-1); }
+    else if (k === 'm' || k === 'M'){ alternarIndice(); }
+    else if (k === 'f' || k === 'F'){ telaCheia(); }
+    else if (k === 'Escape'){ document.getElementById('indexOverlay').classList.remove('open'); }
+  });
+
+  /* ---------- índice ---------- */
+  var idxOverlay = document.getElementById('indexOverlay');
+  var idxGrid = document.getElementById('idxGrid');
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'idx-item';
+    b.innerHTML = '<span class="idx-n">' + String(i+1).padStart(2,'0') + '</span>' +
+                  '<span class="idx-t">' + s.dataset.title + '</span>';
+    b.addEventListener('click', function(){ mostrar(i); idxOverlay.classList.remove('open'); });
+    idxGrid.appendChild(b);
+  });
+  function atualizarIndice(){
+    Array.prototype.forEach.call(idxGrid.children, function(el, i){ el.classList.toggle('cur', i === current); });
+  }
+  function alternarIndice(){ idxOverlay.classList.toggle('open'); }
+  idxOverlay.addEventListener('click', function(e){ if (e.target === idxOverlay) idxOverlay.classList.remove('open'); });
+
+  /* ---------- revelar resolução ---------- */
+  function setReveal(box, open){
+    box.setAttribute('data-open', open ? '1' : '0');
+    var btn = box.querySelector('.reveal-btn');
+    if (btn) btn.firstChild.textContent = open ? btn.dataset.hide : btn.dataset.show;
+  }
+  document.querySelectorAll('[data-reveal] .reveal-btn').forEach(function(btn){
+    var box = btn.closest('[data-reveal]');
+    btn.dataset.show = btn.firstChild.textContent;
+    btn.dataset.hide = btn.dataset.hide || 'Ocultar resolução ';
+    btn.addEventListener('click', function(){
+      setReveal(box, box.getAttribute('data-open') !== '1');
+    });
+  });
+
+  /* ---------- passo a passo ---------- */
+  var passos = [];
+  document.querySelectorAll('[data-steps]').forEach(function(box){
+    var steps = box.querySelectorAll('.step');
+    var count = box.querySelector('.step-count');
+    var obj = { shown:0, set:function(k){
+      obj.shown = Math.max(0, Math.min(steps.length, k|0));
+      steps.forEach(function(s, i){ s.classList.toggle('on', i < obj.shown); });
+      if (count) count.textContent = obj.shown + ' / ' + steps.length;
+    }};
+    box.querySelectorAll('[data-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var a = b.dataset.act;
+        obj.set(a === 'next' ? obj.shown+1 : a === 'all' ? steps.length : 0);
+      });
+    });
+    obj.set(0);
+    passos.push(obj);
+  });
+
+  /* ==========================================================
+     GRÁFICO — escala fixa
+     ========================================================== */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var chart = document.getElementById('paChart');
+  var C = { pt:'#D9720F', line:'#2F66B8', axis:'#23342E', grid:'rgba(35,52,46,.10)', ink:'#2F4858', surface:'#FFFFFF' };
+
+  function el(tag, attrs){
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function desenharGrafico(){
+    var a1 = +document.getElementById('ctrlA1').value;
+    var r  = +document.getElementById('ctrlR').value;
+    var mostrarReta = document.getElementById('ctrlLine').checked;
+
+    document.getElementById('outA1').value = a1;
+    document.getElementById('outR').value  = r;
+    document.getElementById('chartFormula').textContent =
+      'aₙ = ' + r + '·n ' + (a1 - r >= 0 ? '+ ' : '− ') + Math.abs(a1 - r);
+
+    var W = 560, H = 360, mL = 46, mR = 18, mT = 30, mB = 36;
+    var nMax = 10, lo = -30, hi = 40, step = 10;
+    var vals = []; for (var n = 0; n <= nMax; n++) vals.push(r*n + (a1 - r));
+
+    var X = function(n){ return mL + n/nMax * (W - mL - mR); };
+    var Y = function(v){ return H - mB - (v - lo)/(hi - lo) * (H - mT - mB); };
+
+    while (chart.firstChild) chart.removeChild(chart.firstChild);
+
+    for (var v = lo; v <= hi; v += step){
+      chart.appendChild(el('line', {x1:mL, y1:Y(v), x2:W-mR, y2:Y(v), stroke:C.grid, 'stroke-width':1}));
+      var ty = el('text', {x:mL-9, y:Y(v)+4, 'text-anchor':'end', fill:C.ink,
+                           'font-size':11.5, 'font-family':'Poppins, sans-serif'});
+      ty.textContent = v; chart.appendChild(ty);
+    }
+    for (var i = 0; i <= nMax; i++){
+      chart.appendChild(el('line', {x1:X(i), y1:mT, x2:X(i), y2:H-mB, stroke:C.grid, 'stroke-width':1}));
+      var tx = el('text', {x:X(i), y:H-mB+18, 'text-anchor':'middle', fill:C.ink,
+                           'font-size':11.5, 'font-family':'Poppins, sans-serif'});
+      tx.textContent = i; chart.appendChild(tx);
+    }
+    chart.appendChild(el('line', {x1:mL, y1:mT, x2:mL, y2:H-mB, stroke:C.axis, 'stroke-width':1.8}));
+    chart.appendChild(el('line', {x1:mL, y1:Y(0), x2:W-mR, y2:Y(0), stroke:C.axis, 'stroke-width':1.8}));
+    var lx = el('text', {x:W-mR, y:H-6, 'text-anchor':'end', fill:C.ink, 'font-size':12,
+                         'font-weight':600, 'font-family':'Poppins, sans-serif'});
+    lx.textContent = 'posição n'; chart.appendChild(lx);
+    var ly = el('text', {x:mL-38, y:mT-12, fill:C.ink, 'font-size':12, 'font-weight':600,
+                         'font-family':'Poppins, sans-serif'});
+    ly.textContent = 'valor do termo'; chart.appendChild(ly);
+
+    var dy = r >= 0 ? 21 : -13;
+    if (mostrarReta){
+      chart.appendChild(el('line', {x1:X(0), y1:Y(vals[0]), x2:X(nMax), y2:Y(vals[nMax]),
+                                    stroke:C.line, 'stroke-width':2, 'stroke-linecap':'round'}));
+      var ln = el('text', {x:X(6.4), y:Y(vals[6]) + dy + (r >= 0 ? 12 : -12), 'text-anchor':'middle',
+                           fill:C.line, 'font-size':12, 'font-weight':600, 'font-family':'Poppins, sans-serif',
+                           stroke:C.surface, 'stroke-width':3.5, 'paint-order':'stroke fill'});
+      ln.textContent = 'reta da função afim'; chart.appendChild(ln);
+      chart.appendChild(el('circle', {cx:X(0), cy:Y(vals[0]), r:4.5, fill:C.surface,
+                                      stroke:C.line, 'stroke-width':2, 'stroke-dasharray':'3 2'}));
+    }
+    for (var n2 = 1; n2 <= nMax; n2++){
+      chart.appendChild(el('circle', {cx:X(n2), cy:Y(vals[n2]), r:6, fill:C.pt,
+                                      stroke:C.surface, 'stroke-width':2}));
+    }
+    var l1y = Y(vals[1]) + dy;
+    if (Math.abs(l1y - Y(0)) < 13) l1y = Y(vals[1]) - (r >= 0 ? 13 : -19);
+    var l1 = el('text', {x:X(1)+12, y:l1y, fill:C.pt, 'font-size':12.5, 'font-weight':600,
+                         'font-family':'Poppins, sans-serif',
+                         stroke:C.surface, 'stroke-width':3.5, 'paint-order':'stroke fill'});
+    l1.textContent = 'a₁ = ' + vals[1]; chart.appendChild(l1);
+  }
+  ['ctrlA1','ctrlR','ctrlLine'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', desenharGrafico);
+  });
+
+  /* ==========================================================
+     IMAGENS OPCIONAIS — pasta img/ ao lado deste arquivo
+     Cada [data-img="nome"] procura img/nome.png, .jpg, .jpeg,
+     .webp, .gif e .svg, com e sem o prefixo numérico. Achou,
+     entra no lugar do placeholder; não achou, o placeholder fica.
+     ========================================================== */
+  var EXTENSOES = ['png','jpg','jpeg','webp','gif','svg'];
+  document.querySelectorAll('[data-img]').forEach(function(caixa){
+    var nome = caixa.dataset.img;
+    var nomes = [nome];
+    var semNum = nome.replace(/^\d+-/, '');
+    if (semNum !== nome) nomes.push(semNum);
+
+    var tentativas = [];
+    nomes.forEach(function(n){
+      EXTENSOES.forEach(function(e){ tentativas.push('img/' + n + '.' + e); });
+    });
+
+    var k = 0;
+    var img = document.createElement('img');
+    img.alt = caixa.dataset.alt || '';
+    img.addEventListener('error', function(){
+      k++;
+      if (k < tentativas.length) img.src = tentativas[k];
+      else img.remove();
+    });
+    img.addEventListener('load', function(){ caixa.classList.add('has-img'); });
+    caixa.insertBefore(img, caixa.firstChild);
+    img.src = tentativas[0];
+  });
+
+  /* ---------- a barra some sozinha ---------- */
+  var barra = document.getElementById('barra'), tBarra = null;
+  function acordar(){
+    barra.classList.remove('hidden');
+    clearTimeout(tBarra);
+    tBarra = setTimeout(function(){ barra.classList.add('hidden'); }, 2500);
+  }
+  ['mousemove','click','keydown','touchstart'].forEach(function(ev){
+    document.addEventListener(ev, acordar, {passive:true});
+  });
+  acordar();
+
+  /* ---------- gabarito e impressão ---------- */
+  function abrirTudo(){
+    document.querySelectorAll('[data-reveal]').forEach(function(b){ setReveal(b, true); });
+    passos.forEach(function(p){ p.set(999); });
+  }
+  if (/[?&]open=1/.test(location.search)) abrirTudo();
+  window.addEventListener('beforeprint', abrirTudo);
+
+  /* ---------- início ---------- */
+  var doHash = parseInt((location.hash || '').replace('#',''), 10);
+  mostrar(isNaN(doHash) ? 0 : doHash - 1);
+  desenharGrafico();
+})();
+</script>
+</body>
+</html>

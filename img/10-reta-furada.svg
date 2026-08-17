@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="647" height="150" viewBox="0 0 647 150" role="img" aria-label="A reta continua da funcao afim e furada ate sobrarem so os pontos inteiros da progressao aritmetica.">
+<title>A reta continua da funcao afim e furada ate sobrarem so os pontos inteiros da progressao aritmetica.</title>
+<style>
+  .reta, .pt, .leg { animation-duration: 9s; animation-iteration-count: infinite; }
+  .reta { stroke-dasharray: 560; animation-name: desenha; }
+  .pt, .leg { opacity: 0; }
+  @keyframes desenha {
+    0%      { stroke-dashoffset: 560; opacity: 1; }
+    20%     { stroke-dashoffset: 0;   opacity: 1; }
+    45%     { stroke-dashoffset: 0;   opacity: 1; }
+    58%,92% { stroke-dashoffset: 0;   opacity: .13; }
+    100%    { stroke-dashoffset: 560; opacity: 0; }
+  }
+  .legA { animation-name: legA; }
+  @keyframes legA { 0%,3% {opacity:0} 8%,45% {opacity:1} 55%,100% {opacity:0} }
+  .legB { animation-name: legB; }
+  @keyframes legB { 0%,55% {opacity:0} 62%,92% {opacity:1} 100% {opacity:0} }
+  @media (prefers-reduced-motion: reduce) {
+    .reta { animation: none; stroke-dashoffset: 0; opacity: .13; }
+    .pt { animation: none; opacity: 1; }
+    .leg { animation: none; } .legB { opacity: 1; }
+  }
+
+  .q0 { animation-name: surge0; }
+  @keyframes surge0 {
+    0%,22.0%    { opacity: 0; }
+    26.0%,92% { opacity: 1; }
+    100%         { opacity: 0; }
+  }
+  .q1 { animation-name: surge1; }
+  @keyframes surge1 {
+    0%,24.5%    { opacity: 0; }
+    28.5%,92% { opacity: 1; }
+    100%         { opacity: 0; }
+  }
+  .q2 { animation-name: surge2; }
+  @keyframes surge2 {
+    0%,27.0%    { opacity: 0; }
+    31.0%,92% { opacity: 1; }
+    100%         { opacity: 0; }
+  }
+  .q3 { animation-name: surge3; }
+  @keyframes surge3 {
+    0%,29.5%    { opacity: 0; }
+    33.5%,92% { opacity: 1; }
+    100%         { opacity: 0; }
+  }
+  .q4 { animation-name: surge4; }
+  @keyframes surge4 {
+    0%,32.0%    { opacity: 0; }
+    36.0%,92% { opacity: 1; }
+    100%         { opacity: 0; }
+  }
+  .q5 { animation-name: surge5; }
+  @keyframes surge5 {
+    0%,34.5%    { opacity: 0; }
+    38.5%,92% { opacity: 1; }
+    100%         { opacity: 0; }
+  }
+  .q6 { animation-name: surge6; }
+  @keyframes surge6 {
+    0%,37.0%    { opacity: 0; }
+    41.0%,92% { opacity: 1; }
+    100%         { opacity: 0; }
+  }
+</style>
+<rect width="647" height="150" fill="#F6EFE3"/>
+<path class="reta" d="M60,118 L600,32" fill="none" stroke="#2F66B8" stroke-width="2.6" stroke-linecap="round"/><circle class="pt q0" cx="60.0" cy="118.0" r="6.5" fill="#D9720F" stroke="#F6EFE3" stroke-width="2"/><text x="60.0" y="142" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="12.5" fill="#6E8189">1</text><circle class="pt q1" cx="150.0" cy="103.7" r="6.5" fill="#D9720F" stroke="#F6EFE3" stroke-width="2"/><text x="150.0" y="142" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="12.5" fill="#6E8189">2</text><circle class="pt q2" cx="240.0" cy="89.3" r="6.5" fill="#D9720F" stroke="#F6EFE3" stroke-width="2"/><text x="240.0" y="142" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="12.5" fill="#6E8189">3</text><circle class="pt q3" cx="330.0" cy="75.0" r="6.5" fill="#D9720F" stroke="#F6EFE3" stroke-width="2"/><text x="330.0" y="142" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="12.5" fill="#6E8189">4</text><circle class="pt q4" cx="420.0" cy="60.7" r="6.5" fill="#D9720F" stroke="#F6EFE3" stroke-width="2"/><text x="420.0" y="142" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="12.5" fill="#6E8189">5</text><circle class="pt q5" cx="510.0" cy="46.3" r="6.5" fill="#D9720F" stroke="#F6EFE3" stroke-width="2"/><text x="510.0" y="142" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="12.5" fill="#6E8189">6</text><circle class="pt q6" cx="600.0" cy="32.0" r="6.5" fill="#D9720F" stroke="#F6EFE3" stroke-width="2"/><text x="600.0" y="142" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="12.5" fill="#6E8189">7</text>
+<text class="leg legA" x="323.5" y="20" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif"
+      font-size="14.5" font-weight="700" fill="#2F66B8">a função afim é uma reta contínua</text>
+<text class="leg legB" x="323.5" y="20" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif"
+      font-size="14.5" font-weight="700" fill="#D9720F">a PA existe só nos pontos inteiros</text>
+</svg>

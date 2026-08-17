@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="647" height="150" viewBox="0 0 647 150" role="img" aria-label="Do primeiro ao quinto termo de uma progressao ha quatro saltos, um a menos que a quantidade de termos.">
+<title>Do primeiro ao quinto termo de uma progressao ha quatro saltos, um a menos que a quantidade de termos.</title>
+<style>
+  .arco, .aceso, .rot { animation-duration: 8s; animation-iteration-count: infinite;
+                         animation-timing-function: ease-in-out; }
+  .arco { stroke-dasharray: 210; }
+  .aceso, .rot { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .arco, .aceso, .rot { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    .rot { opacity: 0; } .final { opacity: 1; }
+  }
+
+  .a0 { animation-name: risca0; }
+  @keyframes risca0 {
+    0%,5%  { stroke-dashoffset: 210; }
+    17%,94% { stroke-dashoffset: 0; }
+    100%       { stroke-dashoffset: 210; }
+  }
+  .a1 { animation-name: risca1; }
+  @keyframes risca1 {
+    0%,22%  { stroke-dashoffset: 210; }
+    34%,94% { stroke-dashoffset: 0; }
+    100%       { stroke-dashoffset: 210; }
+  }
+  .a2 { animation-name: risca2; }
+  @keyframes risca2 {
+    0%,39%  { stroke-dashoffset: 210; }
+    51%,94% { stroke-dashoffset: 0; }
+    100%       { stroke-dashoffset: 210; }
+  }
+  .a3 { animation-name: risca3; }
+  @keyframes risca3 {
+    0%,56%  { stroke-dashoffset: 210; }
+    68%,94% { stroke-dashoffset: 0; }
+    100%       { stroke-dashoffset: 210; }
+  }
+  .p1 { animation-name: acende1; }
+  @keyframes acende1 {
+    0%,16% { opacity: 0; }
+    17%,94%  { opacity: 1; }
+    100%        { opacity: 0; }
+  }
+  .p2 { animation-name: acende2; }
+  @keyframes acende2 {
+    0%,33% { opacity: 0; }
+    34%,94%  { opacity: 1; }
+    100%        { opacity: 0; }
+  }
+  .p3 { animation-name: acende3; }
+  @keyframes acende3 {
+    0%,50% { opacity: 0; }
+    51%,94%  { opacity: 1; }
+    100%        { opacity: 0; }
+  }
+  .p4 { animation-name: acende4; }
+  @keyframes acende4 {
+    0%,67% { opacity: 0; }
+    68%,94%  { opacity: 1; }
+    100%        { opacity: 0; }
+  }
+  .r0 { animation-name: mostra0; }
+  @keyframes mostra0 {
+    0%,16% { opacity: 0; }
+    17%,24% { opacity: 1; }
+    25%,100% { opacity: 0; }
+  }
+  .r1 { animation-name: mostra1; }
+  @keyframes mostra1 {
+    0%,33% { opacity: 0; }
+    34%,41% { opacity: 1; }
+    42%,100% { opacity: 0; }
+  }
+  .r2 { animation-name: mostra2; }
+  @keyframes mostra2 {
+    0%,50% { opacity: 0; }
+    51%,58% { opacity: 1; }
+    59%,100% { opacity: 0; }
+  }
+  .r3 { animation-name: mostra3; }
+  @keyframes mostra3 {
+    0%,67% { opacity: 0; }
+    68%,75% { opacity: 1; }
+    76%,100% { opacity: 0; }
+  }
+  .final { animation-name: mostraFinal; }
+  @keyframes mostraFinal {
+    0%,76%  { opacity: 0; }
+    80%,94% { opacity: 1; }
+    100%    { opacity: 0; }
+  }
+</style>
+<rect width="647" height="150" fill="#F6EFE3"/>
+<line x1="40" y1="95" x2="617" y2="95" stroke="#6E8189" stroke-width="1.5" opacity=".45"/>
+<path class="arco a0" d="M70,95 Q135.0,10 200,95" fill="none" stroke="#D9720F" stroke-width="2.6" stroke-linecap="round"/><path class="arco a1" d="M200,95 Q265.0,10 330,95" fill="none" stroke="#D9720F" stroke-width="2.6" stroke-linecap="round"/><path class="arco a2" d="M330,95 Q395.0,10 460,95" fill="none" stroke="#D9720F" stroke-width="2.6" stroke-linecap="round"/><path class="arco a3" d="M460,95 Q525.0,10 590,95" fill="none" stroke="#D9720F" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="95" r="9" fill="#FFFFFF" stroke="#23342E" stroke-width="2"/><circle cx="70" cy="95" r="5.5" fill="#5A8069"/><text x="70" y="122" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="14" font-weight="700" fill="#2F4858">1º</text><circle cx="200" cy="95" r="9" fill="#FFFFFF" stroke="#23342E" stroke-width="2"/><circle class="aceso p1" cx="200" cy="95" r="5.5" fill="#F7911E"/><text x="200" y="122" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="14" font-weight="700" fill="#2F4858">2º</text><circle cx="330" cy="95" r="9" fill="#FFFFFF" stroke="#23342E" stroke-width="2"/><circle class="aceso p2" cx="330" cy="95" r="5.5" fill="#F7911E"/><text x="330" y="122" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="14" font-weight="700" fill="#2F4858">3º</text><circle cx="460" cy="95" r="9" fill="#FFFFFF" stroke="#23342E" stroke-width="2"/><circle class="aceso p3" cx="460" cy="95" r="5.5" fill="#F7911E"/><text x="460" y="122" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="14" font-weight="700" fill="#2F4858">4º</text><circle cx="590" cy="95" r="9" fill="#FFFFFF" stroke="#23342E" stroke-width="2"/><circle class="aceso p4" cx="590" cy="95" r="5.5" fill="#F7911E"/><text x="590" y="122" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="14" font-weight="700" fill="#2F4858">5º</text><text class="rot r0" x="323.5" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#D9720F">1 salto</text><text class="rot r1" x="323.5" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#D9720F">2 saltos</text><text class="rot r2" x="323.5" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#D9720F">3 saltos</text><text class="rot r3" x="323.5" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#D9720F">4 saltos</text><text class="rot final" x="323.5" y="24" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#23342E">do 1º ao 5º termo: 4 saltos <tspan font-family="Cambria, Georgia, serif" fill="#2F66B8">(n − 1)</tspan></text>
+<text x="623" y="142" text-anchor="end" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12"
+      fill="#6E8189">posição do termo</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="647" height="150" viewBox="0 0 647 150" role="img" aria-label="Carros do desfile do Schoduvel entrando um a um. O primeiro leva 5 musicos e cada carro seguinte leva 3 a mais: 5, 8, 11, 14.">
+<title>Carros do desfile do Schoduvel entrando um a um. O primeiro leva 5 musicos e cada carro seguinte leva 3 a mais: 5, 8, 11, 14.</title>
+<style>
+  .carro { animation-duration: 9s; animation-iteration-count: infinite;
+            animation-timing-function: cubic-bezier(.22,.9,.3,1); }
+  @media (prefers-reduced-motion: reduce) {
+    .carro { animation: none; }
+    .c0 { transform: translateX(31.0px); }
+    .c1 { transform: translateX(186.0px); }
+    .c2 { transform: translateX(341.0px); }
+    .c3 { transform: translateX(496.0px); }
+  }
+
+  .c0 { animation-name: entra0; }
+  @keyframes entra0 {
+    0%,0%   { transform: translateX(731.0px); }
+    7%,88%  { transform: translateX(31.0px); }
+    100%        { transform: translateX(-749.0px); }
+  }
+  .c1 { animation-name: entra1; }
+  @keyframes entra1 {
+    0%,11%   { transform: translateX(886.0px); }
+    18%,88%  { transform: translateX(186.0px); }
+    100%        { transform: translateX(-594.0px); }
+  }
+  .c2 { animation-name: entra2; }
+  @keyframes entra2 {
+    0%,22%   { transform: translateX(1041.0px); }
+    29%,88%  { transform: translateX(341.0px); }
+    100%        { transform: translateX(-439.0px); }
+  }
+  .c3 { animation-name: entra3; }
+  @keyframes entra3 {
+    0%,33%   { transform: translateX(1196.0px); }
+    40%,88%  { transform: translateX(496.0px); }
+    100%        { transform: translateX(-284.0px); }
+  }
+</style>
+<rect width="647" height="150" fill="#F6EFE3"/>
+<line x1="15" y1="116" x2="632" y2="116" stroke="#6E8189" stroke-width="1.5"
+      stroke-dasharray="5 6" opacity=".55"/>
+
+  <g class="carro c0">
+    <rect x="14" y="12" width="92" height="28" rx="9" fill="#FDEAD4"
+          stroke="#D9720F" stroke-width="1.6"/>
+    <text x="60" y="32" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="15" font-weight="700" fill="#D9720F">a<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> = 5</tspan></text>
+    <line x1="60" y1="40" x2="60" y2="56" stroke="#6E8189" stroke-width="2"/>
+    <rect x="0" y="56" width="120" height="42" rx="10" fill="#E5EFE8"
+          stroke="#5A8069" stroke-width="1.8"/>
+    <circle cx="41.0" cy="77" r="3.2" fill="#5A8069"/><circle cx="50.5" cy="77" r="3.2" fill="#5A8069"/><circle cx="60.0" cy="77" r="3.2" fill="#5A8069"/><circle cx="69.5" cy="77" r="3.2" fill="#5A8069"/><circle cx="79.0" cy="77" r="3.2" fill="#5A8069"/>
+    <circle cx="26" cy="104" r="9" fill="#23342E"/><circle cx="26" cy="104" r="3.4" fill="#F6EFE3"/>
+    <circle cx="94" cy="104" r="9" fill="#23342E"/><circle cx="94" cy="104" r="3.4" fill="#F6EFE3"/>
+  </g>
+  <g class="carro c1">
+    <rect x="14" y="12" width="92" height="28" rx="9" fill="#FDEAD4"
+          stroke="#D9720F" stroke-width="1.6"/>
+    <text x="60" y="32" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="15" font-weight="700" fill="#D9720F">a<tspan dy="4" font-size="10">2</tspan><tspan dy="-4"> = 8</tspan></text>
+    <line x1="60" y1="40" x2="60" y2="56" stroke="#6E8189" stroke-width="2"/>
+    <rect x="0" y="56" width="120" height="42" rx="10" fill="#E5EFE8"
+          stroke="#5A8069" stroke-width="1.8"/>
+    <circle cx="45.8" cy="70" r="3.2" fill="#5A8069"/><circle cx="55.2" cy="70" r="3.2" fill="#5A8069"/><circle cx="64.8" cy="70" r="3.2" fill="#5A8069"/><circle cx="74.2" cy="70" r="3.2" fill="#5A8069"/><circle cx="45.8" cy="84" r="3.2" fill="#5A8069"/><circle cx="55.2" cy="84" r="3.2" fill="#5A8069"/><circle cx="64.8" cy="84" r="3.2" fill="#5A8069"/><circle cx="74.2" cy="84" r="3.2" fill="#5A8069"/>
+    <circle cx="26" cy="104" r="9" fill="#23342E"/><circle cx="26" cy="104" r="3.4" fill="#F6EFE3"/>
+    <circle cx="94" cy="104" r="9" fill="#23342E"/><circle cx="94" cy="104" r="3.4" fill="#F6EFE3"/>
+  </g>
+  <g class="carro c2">
+    <rect x="14" y="12" width="92" height="28" rx="9" fill="#FDEAD4"
+          stroke="#D9720F" stroke-width="1.6"/>
+    <text x="60" y="32" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="15" font-weight="700" fill="#D9720F">a<tspan dy="4" font-size="10">3</tspan><tspan dy="-4"> = 11</tspan></text>
+    <line x1="60" y1="40" x2="60" y2="56" stroke="#6E8189" stroke-width="2"/>
+    <rect x="0" y="56" width="120" height="42" rx="10" fill="#E5EFE8"
+          stroke="#5A8069" stroke-width="1.8"/>
+    <circle cx="36.2" cy="70" r="3.2" fill="#5A8069"/><circle cx="45.8" cy="70" r="3.2" fill="#5A8069"/><circle cx="55.2" cy="70" r="3.2" fill="#5A8069"/><circle cx="64.8" cy="70" r="3.2" fill="#5A8069"/><circle cx="74.2" cy="70" r="3.2" fill="#5A8069"/><circle cx="83.8" cy="70" r="3.2" fill="#5A8069"/><circle cx="41.0" cy="84" r="3.2" fill="#5A8069"/><circle cx="50.5" cy="84" r="3.2" fill="#5A8069"/><circle cx="60.0" cy="84" r="3.2" fill="#5A8069"/><circle cx="69.5" cy="84" r="3.2" fill="#5A8069"/><circle cx="79.0" cy="84" r="3.2" fill="#5A8069"/>
+    <circle cx="26" cy="104" r="9" fill="#23342E"/><circle cx="26" cy="104" r="3.4" fill="#F6EFE3"/>
+    <circle cx="94" cy="104" r="9" fill="#23342E"/><circle cx="94" cy="104" r="3.4" fill="#F6EFE3"/>
+  </g>
+  <g class="carro c3">
+    <rect x="14" y="12" width="92" height="28" rx="9" fill="#FDEAD4"
+          stroke="#D9720F" stroke-width="1.6"/>
+    <text x="60" y="32" text-anchor="middle" font-family="Cambria, Georgia, serif" font-size="15" font-weight="700" fill="#D9720F">a<tspan dy="4" font-size="10">4</tspan><tspan dy="-4"> = 14</tspan></text>
+    <line x1="60" y1="40" x2="60" y2="56" stroke="#6E8189" stroke-width="2"/>
+    <rect x="0" y="56" width="120" height="42" rx="10" fill="#E5EFE8"
+          stroke="#5A8069" stroke-width="1.8"/>
+    <circle cx="31.5" cy="70" r="3.2" fill="#5A8069"/><circle cx="41.0" cy="70" r="3.2" fill="#5A8069"/><circle cx="50.5" cy="70" r="3.2" fill="#5A8069"/><circle cx="60.0" cy="70" r="3.2" fill="#5A8069"/><circle cx="69.5" cy="70" r="3.2" fill="#5A8069"/><circle cx="79.0" cy="70" r="3.2" fill="#5A8069"/><circle cx="88.5" cy="70" r="3.2" fill="#5A8069"/><circle cx="31.5" cy="84" r="3.2" fill="#5A8069"/><circle cx="41.0" cy="84" r="3.2" fill="#5A8069"/><circle cx="50.5" cy="84" r="3.2" fill="#5A8069"/><circle cx="60.0" cy="84" r="3.2" fill="#5A8069"/><circle cx="69.5" cy="84" r="3.2" fill="#5A8069"/><circle cx="79.0" cy="84" r="3.2" fill="#5A8069"/><circle cx="88.5" cy="84" r="3.2" fill="#5A8069"/>
+    <circle cx="26" cy="104" r="9" fill="#23342E"/><circle cx="26" cy="104" r="3.4" fill="#F6EFE3"/>
+    <circle cx="94" cy="104" r="9" fill="#23342E"/><circle cx="94" cy="104" r="3.4" fill="#F6EFE3"/>
+  </g>
+<text x="323.5" y="138" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="12.5"
+      fill="#6E8189">cada carro seguinte leva 3 músicos a mais</text>
+</svg>
